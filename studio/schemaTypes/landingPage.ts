@@ -8,11 +8,12 @@ export const landingPage = defineType({
   icon: DocumentIcon,
   fields: [
     defineField({
-      name: 'title',
-      type: 'string',
-      description: 'The name of the page. More fields land here as the page content is defined.',
-      initialValue: 'Twin Infinite',
+      name: 'hero',
+      type: 'heroSection',
       validation: (rule) => rule.required(),
+      initialValue: {
+        slug: {_type: 'slug', current: 'hero'},
+      },
     }),
   ],
 })

@@ -8,6 +8,15 @@ const studioUrl =
     : (process.env.NEXT_PUBLIC_SANITY_STUDIO_URL ?? "https://twin-infinite.sanity.studio");
 
 const nextConfig: NextConfig = {
+  images: {
+    remotePatterns: [
+      {
+        protocol: "https",
+        hostname: "cdn.sanity.io",
+        pathname: "/images/**",
+      },
+    ],
+  },
   async redirects() {
     return [
       {

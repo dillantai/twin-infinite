@@ -1,3 +1,5 @@
+import { HeroSection } from "@/components/hero-section";
+import { SiteNav } from "@/components/site-nav";
 import { cachedSanity } from "@/sanity/lib/live";
 import { LANDING_PAGE_QUERY } from "@/sanity/lib/queries";
 
@@ -9,10 +11,14 @@ export default async function Home() {
   });
 
   return (
-    <main className="flex flex-1 items-center justify-center px-6">
-      <h1 className="text-4xl font-semibold tracking-tight">
-        {landingPage?.title ?? "Twin Infinite"}
-      </h1>
-    </main>
+    <>
+      <SiteNav
+        title={landingPage?.navigation?.title ?? null}
+        items={landingPage?.navigation?.items ?? null}
+      />
+      <main>
+        <HeroSection hero={landingPage?.hero ?? null} />
+      </main>
+    </>
   );
 }

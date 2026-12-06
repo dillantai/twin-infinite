@@ -1,0 +1,55 @@
+import {ImageIcon} from '@sanity/icons/Image'
+import {defineField, defineType} from 'sanity'
+
+import {sectionSlugField} from './sections'
+
+export const heroSection = defineType({
+  name: 'heroSection',
+  title: 'Hero',
+  type: 'object',
+  icon: ImageIcon,
+  fields: [
+    sectionSlugField('hero'),
+    defineField({
+      name: 'image',
+      type: 'image',
+      options: {hotspot: true},
+      fields: [
+        defineField({
+          name: 'alt',
+          type: 'string',
+          title: 'Alternative text',
+          validation: (rule) =>
+            rule.custom((alt, context) => {
+              const parent = context.parent
+              const asset =
+                parent && typeof parent === 'object' && 'asset' in parent ? parent.asset : undefined
+              const hasAsset =
+                !!asset && typeof asset === 'object' && '_ref' in asset && Boolean(asset._ref)
+              if (hasAsset && !alt) return 'Alternative text is required when an image is set'
+              return true
+            }),
+        }),
+      ],
+    }),
+    defineField({
+      name: 'text',
+      type: 'text',
+      rows: 4,
+    }),
+  ],
+  preview: {
+    select: {
+      text: 'text',
+      slug: 'slug.current',
+      media: 'image',
+    },
+    prepare({text, slug, media}) {
+      return {
+        title: text || 'Hero',
+        subtitle: slug ? `#${slug}` : 'Hero',
+        media: media ?? ImageIcon,
+      }
+    },
+  },
+})

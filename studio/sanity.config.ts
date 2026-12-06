@@ -10,6 +10,12 @@ const landingPage = defineSingleton({
   title: 'Landing page',
 })
 
+const siteSettings = defineSingleton({
+  documentId: 'navigationBar',
+  schemaType: 'navigationBar',
+  title: 'Site Settings',
+})
+
 export default defineConfig({
   name: 'default',
   title: 'Twin Infinite',
@@ -20,7 +26,7 @@ export default defineConfig({
   plugins: [structureTool({structure}), visionTool()],
 
   document: {
-    singletons: [landingPage],
+    singletons: [landingPage, siteSettings],
   },
 
   schema: {

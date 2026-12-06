@@ -21,7 +21,81 @@ export type LandingPage = {
   _createdAt: string;
   _updatedAt: string;
   _rev: string;
+  hero?: HeroSection;
+};
+
+export type SanityImageAssetReference = {
+  _ref: string;
+  _type: "reference";
+  _weak?: boolean;
+  [internalGroqTypeReferenceTo]?: "sanity.imageAsset";
+};
+
+export type HeroSection = {
+  _type: "heroSection";
+  slug?: Slug;
+  image?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt?: string;
+    _type: "image";
+  };
+  text?: string;
+};
+
+export type NavigationBar = {
+  _id: string;
+  _type: "navigationBar";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
   title?: string;
+  items?: Array<
+    {
+      _key: string;
+    } & NavItem
+  >;
+  seoTitle?: string;
+  seoDescription?: string;
+  seoImage?: {
+    asset?: SanityImageAssetReference;
+    media?: unknown;
+    hotspot?: SanityImageHotspot;
+    crop?: SanityImageCrop;
+    alt?: string;
+    _type: "image";
+  };
+  noIndex?: boolean;
+};
+
+export type SanityImageCrop = {
+  _type: "sanity.imageCrop";
+  top?: number;
+  bottom?: number;
+  left?: number;
+  right?: number;
+};
+
+export type SanityImageHotspot = {
+  _type: "sanity.imageHotspot";
+  x?: number;
+  y?: number;
+  height?: number;
+  width?: number;
+};
+
+export type NavItem = {
+  _type: "navItem";
+  title?: string;
+  section?: "hero";
+};
+
+export type Slug = {
+  _type: "slug";
+  current?: string;
+  source?: string;
 };
 
 export type SanityReleaseMetadata = {
@@ -100,22 +174,6 @@ export type SanityImageMetadata = {
   isOpaque?: boolean;
 };
 
-export type SanityImageHotspot = {
-  _type: "sanity.imageHotspot";
-  x?: number;
-  y?: number;
-  height?: number;
-  width?: number;
-};
-
-export type SanityImageCrop = {
-  _type: "sanity.imageCrop";
-  top?: number;
-  bottom?: number;
-  left?: number;
-  right?: number;
-};
-
 export type SanityFileAsset = {
   _id: string;
   _type: "sanity.fileAsset";
@@ -175,44 +233,124 @@ export type Geopoint = {
   alt?: number;
 };
 
-export type Slug = {
-  _type: "slug";
-  current?: string;
-  source?: string;
-};
-
 export type AllSanitySchemaTypes =
   | LandingPage
+  | SanityImageAssetReference
+  | HeroSection
+  | NavigationBar
+  | SanityImageCrop
+  | SanityImageHotspot
+  | NavItem
+  | Slug
   | SanityReleaseMetadata
   | SystemRelease
   | SanityImagePaletteSwatch
   | SanityImagePalette
   | SanityImageDimensions
   | SanityImageMetadata
-  | SanityImageHotspot
-  | SanityImageCrop
   | SanityFileAsset
   | SanityAssetSourceData
   | SanityImageAsset
-  | Geopoint
-  | Slug;
+  | Geopoint;
 
 // Source: ../web/src/sanity/lib/queries.ts
 // Variable: LANDING_PAGE_QUERY
-// Query: *[_id == "landingPage"][0]{    title  }
+// Query: *[_id == "landingPage"][0]{    "navigation": *[_id == "navigationBar"][0]{      title,      items[]{        _key,        title,        section,        "slug": select(          section == "hero" => *[_id == "landingPage"][0].hero.slug.current        )      }    },    hero{      "slug": slug.current,      text,      image{        alt,        hotspot,        crop,        asset->{          _id,          metadata{            lqip,            dimensions{width, height}          }        }      }    }  }
 export type LANDING_PAGE_QUERY_RESULT =
   | {
+      navigation:
+        | {
+            title: null;
+            items: null;
+          }
+        | {
+            title: string | null;
+            items: null;
+          }
+        | {
+            title: string | null;
+            items: Array<{
+              _key: string;
+              title: string | null;
+              section: "hero" | null;
+              slug: string | null;
+            }> | null;
+          }
+        | null;
+      hero: null;
+    }
+  | {
+      navigation:
+        | {
+            title: null;
+            items: null;
+          }
+        | {
+            title: string | null;
+            items: null;
+          }
+        | {
+            title: string | null;
+            items: Array<{
+              _key: string;
+              title: string | null;
+              section: "hero" | null;
+              slug: string | null;
+            }> | null;
+          }
+        | null;
+      hero: {
+        slug: string | null;
+        text: string | null;
+        image: {
+          alt: string | null;
+          hotspot: SanityImageHotspot | null;
+          crop: SanityImageCrop | null;
+          asset: {
+            _id: string;
+            metadata: {
+              lqip: string | null;
+              dimensions: {
+                width: number | null;
+                height: number | null;
+              } | null;
+            } | null;
+          } | null;
+        } | null;
+      } | null;
+    }
+  | null;
+
+// Source: ../web/src/sanity/lib/queries.ts
+// Variable: SEO_QUERY
+// Query: *[_id == "navigationBar"][0]{    "title": seoTitle,    "description": seoDescription,    noIndex,    "image": seoImage{      alt,      hotspot,      crop,      asset->{        _id      }    }  }
+export type SEO_QUERY_RESULT =
+  | {
       title: null;
+      description: null;
+      noIndex: null;
+      image: null;
     }
   | {
       title: string | null;
+      description: string | null;
+      noIndex: boolean | null;
+      image: {
+        alt: string | null;
+        hotspot: SanityImageHotspot | null;
+        crop: SanityImageCrop | null;
+        asset: {
+          _id: string;
+        } | null;
+      } | null;
     }
   | null;
 
 // Query TypeMap
 declare global {
   interface SanityQueries {
-    '\n  *[_id == "landingPage"][0]{\n    title\n  }\n': LANDING_PAGE_QUERY_RESULT;
+    '\n  *[_id == "landingPage"][0]{\n    "navigation": *[_id == "navigationBar"][0]{\n      title,\n      items[]{\n        _key,\n        title,\n        section,\n        "slug": select(\n          section == "hero" => *[_id == "landingPage"][0].hero.slug.current\n        )\n      }\n    },\n    hero{\n      "slug": slug.current,\n      text,\n      image{\n        alt,\n        hotspot,\n        crop,\n        asset->{\n          _id,\n          metadata{\n            lqip,\n            dimensions{width, height}\n          }\n        }\n      }\n    }\n  }\n': LANDING_PAGE_QUERY_RESULT;
+    '\n  *[_id == "navigationBar"][0]{\n    "title": seoTitle,\n    "description": seoDescription,\n    noIndex,\n    "image": seoImage{\n      alt,\n      hotspot,\n      crop,\n      asset->{\n        _id\n      }\n    }\n  }\n': SEO_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too
