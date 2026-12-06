@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import path from "path";
 
 const studioUrl =
   process.env.NODE_ENV === "development"
@@ -24,6 +25,7 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   reactCompiler: true,
   turbopack: {
+    root: path.join(__dirname),
     rules: {
       "*.css": {
         loaders: ["@tailwindcss/turbopack"],

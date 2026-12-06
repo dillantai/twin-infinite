@@ -1,7 +1,14 @@
-import {defineConfig} from 'sanity'
+import {defineConfig, defineSingleton} from 'sanity'
 import {structureTool} from 'sanity/structure'
 import {visionTool} from '@sanity/vision'
 import {schemaTypes} from './schemaTypes'
+import {structure} from './structure'
+
+const landingPage = defineSingleton({
+  documentId: 'landingPage',
+  schemaType: 'landingPage',
+  title: 'Landing page',
+})
 
 export default defineConfig({
   name: 'default',
@@ -10,7 +17,11 @@ export default defineConfig({
   projectId: 'tmei06da',
   dataset: 'production',
 
-  plugins: [structureTool(), visionTool()],
+  plugins: [structureTool({structure}), visionTool()],
+
+  document: {
+    singletons: [landingPage],
+  },
 
   schema: {
     types: schemaTypes,

@@ -1,3 +1,7 @@
 import {defineQuery} from "next-sanity";
 
-export const DOCUMENT_COUNT_QUERY = defineQuery(`count(*)`);
+export const LANDING_PAGE_QUERY = defineQuery(`
+  *[_id == "landingPage"][0]{
+    title
+  }
+`);

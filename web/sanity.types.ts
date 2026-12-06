@@ -15,6 +15,15 @@
 export declare const internalGroqTypeReferenceTo: unique symbol;
 
 // Source: schema.json
+export type LandingPage = {
+  _id: string;
+  _type: "landingPage";
+  _createdAt: string;
+  _updatedAt: string;
+  _rev: string;
+  title?: string;
+};
+
 export type SanityReleaseMetadata = {
   _type: "sanity.releaseMetadata";
   title?: string;
@@ -173,6 +182,7 @@ export type Slug = {
 };
 
 export type AllSanitySchemaTypes =
+  | LandingPage
   | SanityReleaseMetadata
   | SystemRelease
   | SanityImagePaletteSwatch
@@ -188,14 +198,21 @@ export type AllSanitySchemaTypes =
   | Slug;
 
 // Source: ../web/src/sanity/lib/queries.ts
-// Variable: DOCUMENT_COUNT_QUERY
-// Query: count(*)
-export type DOCUMENT_COUNT_QUERY_RESULT = number;
+// Variable: LANDING_PAGE_QUERY
+// Query: *[_id == "landingPage"][0]{    title  }
+export type LANDING_PAGE_QUERY_RESULT =
+  | {
+      title: null;
+    }
+  | {
+      title: string | null;
+    }
+  | null;
 
 // Query TypeMap
 declare global {
   interface SanityQueries {
-    "count(*)": DOCUMENT_COUNT_QUERY_RESULT;
+    '\n  *[_id == "landingPage"][0]{\n    title\n  }\n': LANDING_PAGE_QUERY_RESULT;
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too
