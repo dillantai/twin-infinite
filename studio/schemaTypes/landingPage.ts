@@ -1,6 +1,7 @@
 import {DocumentIcon} from '@sanity/icons/Document'
 import {defineField, defineType} from 'sanity'
 
+import {howWeWorkInitialValue} from './howWeWorkSection'
 import {LandingPageInput} from './landingPageInput'
 import {richTextBlocks} from './richText'
 import {whatWeDoInitialValue} from './whatWeDoSection'
@@ -48,6 +49,13 @@ export const landingPage = defineType({
       type: 'whatWeDoSection',
       validation: (rule) => rule.required(),
       initialValue: () => whatWeDoInitialValue(),
+    }),
+    defineField({
+      name: 'howWeWork',
+      title: 'How we work',
+      type: 'howWeWorkSection',
+      validation: (rule) => rule.required(),
+      initialValue: () => howWeWorkInitialValue(),
     }),
   ],
 })

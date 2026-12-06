@@ -3,6 +3,7 @@ import type {ComponentType} from 'react'
 import type {StructureResolver} from 'sanity/structure'
 
 import {heroSection} from './schemaTypes/heroSection'
+import {howWeWorkSection} from './schemaTypes/howWeWorkSection'
 import {landingSectionPaneId} from './schemaTypes/landingPageInput'
 import {landingSections, sectionLabel, type LandingSectionName} from './schemaTypes/sections'
 import {siteSettingsPaneId, siteSettingsPanes} from './schemaTypes/siteSettingsInput'
@@ -13,6 +14,7 @@ const sectionIcons: Record<LandingSectionName, ComponentType | undefined> = {
   hero: heroSection.icon,
   statement: statementSection.icon,
   whatWeDo: whatWeDoSection.icon,
+  howWeWork: howWeWorkSection.icon,
 }
 
 export const structure: StructureResolver = async (S, context) => {
@@ -32,7 +34,7 @@ export const structure: StructureResolver = async (S, context) => {
             .id('landingPageSections')
             .items(
               landingSections.map((section) => {
-                const title = sectionLabel(names?.[section.name])
+                const title = sectionLabel(section.name, names?.[section.name])
                 const item = S.listItem().title(title).id(landingSectionPaneId(section.name))
                 const icon = sectionIcons[section.name]
 

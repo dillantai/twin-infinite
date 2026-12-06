@@ -10,13 +10,32 @@ export const landingSections = [
   {name: 'hero', title: 'Hero', defaultSlug: 'hero', nameOnPage: false},
   {name: 'statement', title: 'Statement', defaultSlug: 'statement', nameOnPage: false},
   {name: 'whatWeDo', title: 'What we do', defaultSlug: 'what-we-do', nameOnPage: true},
+  {name: 'howWeWork', title: 'How we work', defaultSlug: 'how-we-work', nameOnPage: true},
 ] as const
 
 export type LandingSectionName = (typeof landingSections)[number]['name']
 
-export function sectionLabel(name: string | null | undefined) {
-  const text = name?.trim() || 'Unnamed'
-  return `${text} section`
+function ordinal(position: number) {
+  const lastTwo = position % 100
+  if (lastTwo >= 11 && lastTwo <= 13) return `${position}th`
+  switch (position % 10) {
+    case 1:
+      return `${position}st`
+    case 2:
+      return `${position}nd`
+    case 3:
+      return `${position}rd`
+    default:
+      return `${position}th`
+  }
+}
+
+export function sectionLabel(sectionName: LandingSectionName, name: string | null | undefined) {
+  const text = name?.trim()
+  if (text) return `${text} section`
+
+  const index = landingSections.findIndex((item) => item.name === sectionName)
+  return `${ordinal(index < 0 ? 1 : index + 1)} section (unnamed)`
 }
 
 export function sectionNameField(sectionName: LandingSectionName) {

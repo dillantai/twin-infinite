@@ -11,7 +11,8 @@ export const LANDING_PAGE_QUERY = defineQuery(`
         "slug": select(
           section == "hero" => *[_id == "landingPage"][0].hero.slug.current,
           section == "statement" => *[_id == "landingPage"][0].statement.slug.current,
-          section == "whatWeDo" => *[_id == "landingPage"][0].whatWeDo.slug.current
+          section == "whatWeDo" => *[_id == "landingPage"][0].whatWeDo.slug.current,
+          section == "howWeWork" => *[_id == "landingPage"][0].howWeWork.slug.current
         )
       }
     },
@@ -65,6 +66,16 @@ export const LANDING_PAGE_QUERY = defineQuery(`
         }
       },
       bottomRightText
+    },
+    howWeWork{
+      name,
+      "slug": slug.current,
+      description,
+      items[]{
+        _key,
+        heading,
+        text
+      }
     }
   }
 `);
