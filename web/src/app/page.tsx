@@ -1,4 +1,5 @@
 import { HeroSection } from "@/components/hero-section";
+import { StatementSection } from "@/components/statement-section";
 import { SiteNav } from "@/components/site-nav";
 import { cachedSanity } from "@/sanity/lib/live";
 import { LANDING_PAGE_QUERY } from "@/sanity/lib/queries";
@@ -18,6 +19,7 @@ export default async function Home() {
       />
       <main>
         <HeroSection hero={landingPage?.hero ?? null} />
+        <StatementSection statement={landingPage?.statement ?? null} />
       </main>
     </>
   );

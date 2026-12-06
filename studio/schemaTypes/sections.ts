@@ -1,16 +1,34 @@
 import {defineField} from 'sanity'
 
 /**
- * Fixed landing-page sections. Order here is the page order.
- * Adding a section means a new object type, a field on `landingPage`,
- * an entry in this list (so the nav can target it), and a branch in
- * `LANDING_PAGE_QUERY`.
+ * Fixed landing-page sections. Order here is the page order and the
+ * Studio sidebar order. Adding a section means a new object type, a field
+ * on `landingPage` with the same name, an entry in this list, and a branch
+ * in `LANDING_PAGE_QUERY`.
  */
 export const landingSections = [
   {name: 'hero', title: 'Hero', defaultSlug: 'hero'},
+  {name: 'statement', title: 'Statement', defaultSlug: 'statement'},
 ] as const
 
 export type LandingSectionName = (typeof landingSections)[number]['name']
+
+export function sectionLabel(name: string | null | undefined) {
+  const text = name?.trim() || 'Unnamed'
+  return `${text} section`
+}
+
+export function sectionNameField(sectionName: LandingSectionName) {
+  const section = landingSections.find((item) => item.name === sectionName)
+
+  return defineField({
+    name: 'name',
+    title: 'Section name',
+    type: 'string',
+    description: 'Name of this section in the Studio. Shown as this text followed by "section".',
+    initialValue: section?.title,
+  })
+}
 
 const slugMaxLength = 40
 const slugPattern = /^[a-z][a-z0-9]*(?:-[a-z0-9]+)*$/

@@ -1,19 +1,45 @@
 import {DocumentIcon} from '@sanity/icons/Document'
 import {defineField, defineType} from 'sanity'
 
+import {LandingPageInput} from './landingPageInput'
+import {richTextBlocks} from './richText'
+
 export const landingPage = defineType({
   name: 'landingPage',
   title: 'Landing page',
   type: 'document',
   icon: DocumentIcon,
+  __experimental_formPreviewTitle: false,
+  components: {input: LandingPageInput},
+  preview: {
+    prepare: () => ({title: 'Landing page'}),
+  },
   fields: [
     defineField({
       name: 'hero',
       type: 'heroSection',
       validation: (rule) => rule.required(),
       initialValue: {
+        name: 'Hero',
         slug: {_type: 'slug', current: 'hero'},
       },
+    }),
+    defineField({
+      name: 'statement',
+      type: 'statementSection',
+      validation: (rule) => rule.required(),
+      initialValue: () => ({
+        name: 'Statement',
+        slug: {_type: 'slug', current: 'statement'},
+        statement: richTextBlocks(
+          'We help nonprofits and collectives strengthen their relationships, direction, and structures.',
+          'statement',
+        ),
+        description: richTextBlocks(
+          'twin-infinite offers consulting and direct capacity-building services around fundraising, strategic planning, and organizational development.',
+          'description',
+        ),
+      }),
     }),
   ],
 })

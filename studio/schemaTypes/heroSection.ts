@@ -1,14 +1,18 @@
 import {ImageIcon} from '@sanity/icons/Image'
 import {defineField, defineType} from 'sanity'
 
-import {sectionSlugField} from './sections'
+import {richTextMembers, richTextPlain} from './richText'
+import {LandingSectionField} from './landingSectionField'
+import {sectionNameField, sectionSlugField} from './sections'
 
 export const heroSection = defineType({
   name: 'heroSection',
   title: 'Hero',
   type: 'object',
   icon: ImageIcon,
+  components: {field: LandingSectionField},
   fields: [
+    sectionNameField('hero'),
     sectionSlugField('hero'),
     defineField({
       name: 'image',
@@ -34,8 +38,8 @@ export const heroSection = defineType({
     }),
     defineField({
       name: 'text',
-      type: 'text',
-      rows: 4,
+      type: 'array',
+      of: richTextMembers,
     }),
   ],
   preview: {
@@ -46,7 +50,7 @@ export const heroSection = defineType({
     },
     prepare({text, slug, media}) {
       return {
-        title: text || 'Hero',
+        title: richTextPlain(text) || 'Hero',
         subtitle: slug ? `#${slug}` : 'Hero',
         media: media ?? ImageIcon,
       }

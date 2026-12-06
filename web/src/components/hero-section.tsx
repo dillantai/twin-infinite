@@ -1,5 +1,6 @@
 import { stegaClean } from "next-sanity";
 
+import { hasRichText, RichText } from "@/components/rich-text";
 import { SanityImage } from "@/components/sanity-image";
 import type { LANDING_PAGE_QUERY_RESULT } from "../../sanity.types";
 
@@ -9,12 +10,12 @@ export function HeroSection({ hero }: { hero: Hero | null }) {
   const id = stegaClean(hero?.slug ?? "") || undefined;
   const image = hero?.image?.asset ? hero.image : null;
 
-  if (!id && !hero?.text && !image) return null;
+  if (!id && !hasRichText(hero?.text) && !image) return null;
 
   return (
     <section id={id}>
       {image ? <SanityImage image={image} /> : null}
-      {hero?.text ? <h1>{hero.text}</h1> : null}
+      <RichText value={hero?.text} />
     </section>
   );
 }

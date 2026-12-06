@@ -1,0 +1,41 @@
+import { PortableText, type PortableTextComponents } from "next-sanity";
+
+const components: PortableTextComponents = {
+  block: {
+    normal: ({ children }) => <p>{children}</p>,
+  },
+  list: {
+    bullet: ({ children }) => <ul>{children}</ul>,
+    number: ({ children }) => <ol>{children}</ol>,
+  },
+  marks: {
+    strong: ({ children }) => <strong>{children}</strong>,
+    em: ({ children }) => <em>{children}</em>,
+    underline: ({ children }) => <u>{children}</u>,
+    link: ({ children, value }) => {
+      const href = typeof value?.href === "string" ? value.href : "";
+      if (!href) return <>{children}</>;
+      const external = href.startsWith("http://") || href.startsWith("https://");
+      return (
+        <a
+          href={href}
+          rel={external ? "noreferrer noopener" : undefined}
+          target={external ? "_blank" : undefined}
+        >
+          {children}
+        </a>
+      );
+    },
+  },
+};
+
+type RichTextValue = Parameters<typeof PortableText>[0]["value"];
+
+export function hasRichText(value: RichTextValue | null | undefined) {
+  return Array.isArray(value) && value.length > 0;
+}
+
+export function RichText({ value }: { value: RichTextValue | null | undefined }) {
+  if (!hasRichText(value)) return null;
+  return <PortableText value={value} components={components} />;
+}

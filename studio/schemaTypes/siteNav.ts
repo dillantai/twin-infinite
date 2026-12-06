@@ -1,10 +1,9 @@
 import {CogIcon} from '@sanity/icons/Cog'
 import {LinkIcon} from '@sanity/icons/Link'
-import {MenuIcon} from '@sanity/icons/Menu'
-import {SearchIcon} from '@sanity/icons/Search'
 import {defineArrayMember, defineField, defineType} from 'sanity'
 
 import {landingSections, type LandingSectionName} from './sections'
+import {SiteSettingsInput} from './siteSettingsInput'
 
 const sectionOptions = landingSections.map((section) => ({
   title: section.title,
@@ -52,15 +51,15 @@ export const navigationBar = defineType({
   title: 'Site Settings',
   type: 'document',
   icon: CogIcon,
-  groups: [
-    {name: 'navigation', title: 'Navigation Bar', icon: MenuIcon, default: true},
-    {name: 'seo', title: 'SEO', icon: SearchIcon},
-  ],
+  __experimental_formPreviewTitle: false,
+  components: {input: SiteSettingsInput},
+  preview: {
+    prepare: () => ({title: 'Site Settings'}),
+  },
   fields: [
     defineField({
       name: 'title',
       type: 'string',
-      group: 'navigation',
       description: 'Name shown in the navigation bar.',
       initialValue: 'Twin Infinite',
       validation: (rule) => rule.required(),
@@ -69,7 +68,6 @@ export const navigationBar = defineType({
       name: 'items',
       title: 'Navigation Bar Items',
       type: 'array',
-      group: 'navigation',
       of: [defineArrayMember({type: 'navItem'})],
       initialValue: [{_key: 'hero', _type: 'navItem', title: 'Hero', section: 'hero'}],
     }),
@@ -77,17 +75,16 @@ export const navigationBar = defineType({
       name: 'seoTitle',
       title: 'Site title',
       type: 'string',
-      group: 'seo',
       description: 'Title in the browser tab and search results. Up to 60 characters.',
       initialValue: 'Twin Infinite',
-      validation: (rule) => rule.max(60).warning('Up to 60 characters shows best in search results.'),
+      validation: (rule) =>
+        rule.max(60).warning('Up to 60 characters shows best in search results.'),
     }),
     defineField({
       name: 'seoDescription',
       title: 'Site description',
       type: 'text',
       rows: 3,
-      group: 'seo',
       description: 'Summary in search results. Up to 160 characters.',
       initialValue: 'Twin Infinite',
       validation: (rule) =>
@@ -97,7 +94,6 @@ export const navigationBar = defineType({
       name: 'seoImage',
       title: 'Share image',
       type: 'image',
-      group: 'seo',
       description: 'Picture shown when someone shares the site. 1200 by 630 pixels works best.',
       options: {hotspot: true},
       fields: [
@@ -113,7 +109,6 @@ export const navigationBar = defineType({
       name: 'noIndex',
       title: 'Hide from search engines',
       type: 'boolean',
-      group: 'seo',
       description: 'Turn this on to keep the site out of search results.',
       initialValue: false,
     }),

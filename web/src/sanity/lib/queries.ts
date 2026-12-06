@@ -9,7 +9,8 @@ export const LANDING_PAGE_QUERY = defineQuery(`
         title,
         section,
         "slug": select(
-          section == "hero" => *[_id == "landingPage"][0].hero.slug.current
+          section == "hero" => *[_id == "landingPage"][0].hero.slug.current,
+          section == "statement" => *[_id == "landingPage"][0].statement.slug.current
         )
       }
     },
@@ -28,6 +29,11 @@ export const LANDING_PAGE_QUERY = defineQuery(`
           }
         }
       }
+    },
+    statement{
+      "slug": slug.current,
+      statement,
+      description
     }
   }
 `);

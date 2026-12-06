@@ -22,6 +22,49 @@ export type LandingPage = {
   _updatedAt: string;
   _rev: string;
   hero?: HeroSection;
+  statement?: StatementSection;
+};
+
+export type StatementSection = {
+  _type: "statementSection";
+  name?: string;
+  slug?: Slug;
+  statement?: Array<{
+    children?: Array<{
+      marks?: Array<string>;
+      text?: string;
+      _type: "span";
+      _key: string;
+    }>;
+    style?: "normal";
+    listItem?: "bullet" | "number";
+    markDefs?: Array<{
+      href?: string;
+      _type: "link";
+      _key: string;
+    }>;
+    level?: number;
+    _type: "block";
+    _key: string;
+  }>;
+  description?: Array<{
+    children?: Array<{
+      marks?: Array<string>;
+      text?: string;
+      _type: "span";
+      _key: string;
+    }>;
+    style?: "normal";
+    listItem?: "bullet" | "number";
+    markDefs?: Array<{
+      href?: string;
+      _type: "link";
+      _key: string;
+    }>;
+    level?: number;
+    _type: "block";
+    _key: string;
+  }>;
 };
 
 export type SanityImageAssetReference = {
@@ -33,6 +76,7 @@ export type SanityImageAssetReference = {
 
 export type HeroSection = {
   _type: "heroSection";
+  name?: string;
   slug?: Slug;
   image?: {
     asset?: SanityImageAssetReference;
@@ -42,7 +86,24 @@ export type HeroSection = {
     alt?: string;
     _type: "image";
   };
-  text?: string;
+  text?: Array<{
+    children?: Array<{
+      marks?: Array<string>;
+      text?: string;
+      _type: "span";
+      _key: string;
+    }>;
+    style?: "normal";
+    listItem?: "bullet" | "number";
+    markDefs?: Array<{
+      href?: string;
+      _type: "link";
+      _key: string;
+    }>;
+    level?: number;
+    _type: "block";
+    _key: string;
+  }>;
 };
 
 export type NavigationBar = {
@@ -89,7 +150,7 @@ export type SanityImageHotspot = {
 export type NavItem = {
   _type: "navItem";
   title?: string;
-  section?: "hero";
+  section?: "hero" | "statement";
 };
 
 export type Slug = {
@@ -235,6 +296,7 @@ export type Geopoint = {
 
 export type AllSanitySchemaTypes =
   | LandingPage
+  | StatementSection
   | SanityImageAssetReference
   | HeroSection
   | NavigationBar
@@ -255,7 +317,7 @@ export type AllSanitySchemaTypes =
 
 // Source: ../web/src/sanity/lib/queries.ts
 // Variable: LANDING_PAGE_QUERY
-// Query: *[_id == "landingPage"][0]{    "navigation": *[_id == "navigationBar"][0]{      title,      items[]{        _key,        title,        section,        "slug": select(          section == "hero" => *[_id == "landingPage"][0].hero.slug.current        )      }    },    hero{      "slug": slug.current,      text,      image{        alt,        hotspot,        crop,        asset->{          _id,          metadata{            lqip,            dimensions{width, height}          }        }      }    }  }
+// Query: *[_id == "landingPage"][0]{    "navigation": *[_id == "navigationBar"][0]{      title,      items[]{        _key,        title,        section,        "slug": select(          section == "hero" => *[_id == "landingPage"][0].hero.slug.current,          section == "statement" => *[_id == "landingPage"][0].statement.slug.current        )      }    },    hero{      "slug": slug.current,      text,      image{        alt,        hotspot,        crop,        asset->{          _id,          metadata{            lqip,            dimensions{width, height}          }        }      }    },    statement{      "slug": slug.current,      statement,      description    }  }
 export type LANDING_PAGE_QUERY_RESULT =
   | {
       navigation:
@@ -272,12 +334,13 @@ export type LANDING_PAGE_QUERY_RESULT =
             items: Array<{
               _key: string;
               title: string | null;
-              section: "hero" | null;
+              section: "hero" | "statement" | null;
               slug: string | null;
             }> | null;
           }
         | null;
       hero: null;
+      statement: null;
     }
   | {
       navigation:
@@ -294,14 +357,31 @@ export type LANDING_PAGE_QUERY_RESULT =
             items: Array<{
               _key: string;
               title: string | null;
-              section: "hero" | null;
+              section: "hero" | "statement" | null;
               slug: string | null;
             }> | null;
           }
         | null;
       hero: {
         slug: string | null;
-        text: string | null;
+        text: Array<{
+          children?: Array<{
+            marks?: Array<string>;
+            text?: string;
+            _type: "span";
+            _key: string;
+          }>;
+          style?: "normal";
+          listItem?: "bullet" | "number";
+          markDefs?: Array<{
+            href?: string;
+            _type: "link";
+            _key: string;
+          }>;
+          level?: number;
+          _type: "block";
+          _key: string;
+        }> | null;
         image: {
           alt: string | null;
           hotspot: SanityImageHotspot | null;
@@ -317,6 +397,45 @@ export type LANDING_PAGE_QUERY_RESULT =
             } | null;
           } | null;
         } | null;
+      } | null;
+      statement: {
+        slug: string | null;
+        statement: Array<{
+          children?: Array<{
+            marks?: Array<string>;
+            text?: string;
+            _type: "span";
+            _key: string;
+          }>;
+          style?: "normal";
+          listItem?: "bullet" | "number";
+          markDefs?: Array<{
+            href?: string;
+            _type: "link";
+            _key: string;
+          }>;
+          level?: number;
+          _type: "block";
+          _key: string;
+        }> | null;
+        description: Array<{
+          children?: Array<{
+            marks?: Array<string>;
+            text?: string;
+            _type: "span";
+            _key: string;
+          }>;
+          style?: "normal";
+          listItem?: "bullet" | "number";
+          markDefs?: Array<{
+            href?: string;
+            _type: "link";
+            _key: string;
+          }>;
+          level?: number;
+          _type: "block";
+          _key: string;
+        }> | null;
       } | null;
     }
   | null;
@@ -349,7 +468,7 @@ export type SEO_QUERY_RESULT =
 // Query TypeMap
 declare global {
   interface SanityQueries {
-    '\n  *[_id == "landingPage"][0]{\n    "navigation": *[_id == "navigationBar"][0]{\n      title,\n      items[]{\n        _key,\n        title,\n        section,\n        "slug": select(\n          section == "hero" => *[_id == "landingPage"][0].hero.slug.current\n        )\n      }\n    },\n    hero{\n      "slug": slug.current,\n      text,\n      image{\n        alt,\n        hotspot,\n        crop,\n        asset->{\n          _id,\n          metadata{\n            lqip,\n            dimensions{width, height}\n          }\n        }\n      }\n    }\n  }\n': LANDING_PAGE_QUERY_RESULT;
+    '\n  *[_id == "landingPage"][0]{\n    "navigation": *[_id == "navigationBar"][0]{\n      title,\n      items[]{\n        _key,\n        title,\n        section,\n        "slug": select(\n          section == "hero" => *[_id == "landingPage"][0].hero.slug.current,\n          section == "statement" => *[_id == "landingPage"][0].statement.slug.current\n        )\n      }\n    },\n    hero{\n      "slug": slug.current,\n      text,\n      image{\n        alt,\n        hotspot,\n        crop,\n        asset->{\n          _id,\n          metadata{\n            lqip,\n            dimensions{width, height}\n          }\n        }\n      }\n    },\n    statement{\n      "slug": slug.current,\n      statement,\n      description\n    }\n  }\n': LANDING_PAGE_QUERY_RESULT;
     '\n  *[_id == "navigationBar"][0]{\n    "title": seoTitle,\n    "description": seoDescription,\n    noIndex,\n    "image": seoImage{\n      alt,\n      hotspot,\n      crop,\n      asset->{\n        _id\n      }\n    }\n  }\n': SEO_QUERY_RESULT;
   }
 }
