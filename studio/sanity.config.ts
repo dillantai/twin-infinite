@@ -15,7 +15,7 @@ export default defineConfig({
   title: 'Twin Infinite',
 
   projectId: 'tmei06da',
-  dataset: 'production',
+  dataset: process.env.SANITY_STUDIO_DATASET || 'production',
 
   plugins: [structureTool({structure}), visionTool()],
 

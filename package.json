@@ -9,7 +9,8 @@
     "dev:web": "npm run dev --prefix web",
     "dev:studio": "npm run dev --prefix studio",
     "build": "npm run build --prefix web",
-    "typegen": "npm run typegen --prefix studio"
+    "typegen": "npm run typegen --prefix studio",
+    "dataset:pull": "npm run dataset:pull --prefix studio"
   },
   "devDependencies": {
     "concurrently": "^10.1.0"

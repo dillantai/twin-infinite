@@ -1,4 +1,5 @@
 import type { NextConfig } from "next";
+import { sanity as sanityCache } from "next-sanity/live/cache-life";
 import path from "path";
 
 const studioUrl =
@@ -22,6 +23,9 @@ const nextConfig: NextConfig = {
     ];
   },
   cacheComponents: true,
+  cacheLife: {
+    default: sanityCache,
+  },
   partialPrefetching: true,
   reactCompiler: true,
   turbopack: {
