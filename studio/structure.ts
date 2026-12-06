@@ -7,10 +7,12 @@ import {landingSectionPaneId} from './schemaTypes/landingPageInput'
 import {landingSections, sectionLabel, type LandingSectionName} from './schemaTypes/sections'
 import {siteSettingsPaneId, siteSettingsPanes} from './schemaTypes/siteSettingsInput'
 import {statementSection} from './schemaTypes/statementSection'
+import {whatWeDoSection} from './schemaTypes/whatWeDoSection'
 
 const sectionIcons: Record<LandingSectionName, ComponentType | undefined> = {
   hero: heroSection.icon,
   statement: statementSection.icon,
+  whatWeDo: whatWeDoSection.icon,
 }
 
 export const structure: StructureResolver = async (S, context) => {

@@ -34,23 +34,32 @@ export const richTextMembers = [
   }),
 ]
 
+type RichTextPart = {
+  text: string
+  key: string
+  listItem?: 'bullet' | 'number'
+}
+
 export function richTextBlocks(text: string, key = 'text') {
-  return [
-    {
-      _type: 'block' as const,
-      _key: key,
-      style: 'normal' as const,
-      markDefs: [],
-      children: [
-        {
-          _type: 'span' as const,
-          _key: `${key}Span`,
-          text,
-          marks: [] as string[],
-        },
-      ],
-    },
-  ]
+  return richTextContent([{text, key}])
+}
+
+export function richTextContent(parts: RichTextPart[]) {
+  return parts.map((part) => ({
+    _type: 'block' as const,
+    _key: part.key,
+    style: 'normal' as const,
+    ...(part.listItem ? {listItem: part.listItem, level: 1} : {}),
+    markDefs: [],
+    children: [
+      {
+        _type: 'span' as const,
+        _key: `${part.key}Span`,
+        text: part.text,
+        marks: [] as string[],
+      },
+    ],
+  }))
 }
 
 export function richTextPlain(value: unknown): string {

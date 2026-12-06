@@ -28,7 +28,13 @@ type SanityImageValue = {
   } | null;
 };
 
-export function SanityImage({ image }: { image: SanityImageValue }) {
+export function SanityImage({
+  image,
+  className,
+}: {
+  image: SanityImageValue;
+  className?: string;
+}) {
   if (!image.asset?._id) return null;
 
   const width = image.asset.metadata?.dimensions?.width ?? 800;
@@ -36,5 +42,5 @@ export function SanityImage({ image }: { image: SanityImageValue }) {
   const src = urlFor(image).width(width).height(height).url();
   if (!src) return null;
 
-  return <Image src={src} alt={image.alt ?? ""} width={width} height={height} />;
+  return <Image className={className} src={src} alt={image.alt ?? ""} width={width} height={height} />;
 }

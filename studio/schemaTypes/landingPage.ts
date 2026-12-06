@@ -3,6 +3,7 @@ import {defineField, defineType} from 'sanity'
 
 import {LandingPageInput} from './landingPageInput'
 import {richTextBlocks} from './richText'
+import {whatWeDoInitialValue} from './whatWeDoSection'
 
 export const landingPage = defineType({
   name: 'landingPage',
@@ -40,6 +41,13 @@ export const landingPage = defineType({
           'description',
         ),
       }),
+    }),
+    defineField({
+      name: 'whatWeDo',
+      title: 'What we do',
+      type: 'whatWeDoSection',
+      validation: (rule) => rule.required(),
+      initialValue: () => whatWeDoInitialValue(),
     }),
   ],
 })

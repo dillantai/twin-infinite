@@ -5,8 +5,8 @@ const components: PortableTextComponents = {
     normal: ({ children }) => <p>{children}</p>,
   },
   list: {
-    bullet: ({ children }) => <ul>{children}</ul>,
-    number: ({ children }) => <ol>{children}</ol>,
+    bullet: ({ children }) => <ul className="list-disc pl-5">{children}</ul>,
+    number: ({ children }) => <ol className="list-decimal pl-5">{children}</ol>,
   },
   marks: {
     strong: ({ children }) => <strong>{children}</strong>,

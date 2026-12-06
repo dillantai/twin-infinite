@@ -7,8 +7,9 @@ import {defineField} from 'sanity'
  * in `LANDING_PAGE_QUERY`.
  */
 export const landingSections = [
-  {name: 'hero', title: 'Hero', defaultSlug: 'hero'},
-  {name: 'statement', title: 'Statement', defaultSlug: 'statement'},
+  {name: 'hero', title: 'Hero', defaultSlug: 'hero', nameOnPage: false},
+  {name: 'statement', title: 'Statement', defaultSlug: 'statement', nameOnPage: false},
+  {name: 'whatWeDo', title: 'What we do', defaultSlug: 'what-we-do', nameOnPage: true},
 ] as const
 
 export type LandingSectionName = (typeof landingSections)[number]['name']
@@ -25,7 +26,9 @@ export function sectionNameField(sectionName: LandingSectionName) {
     name: 'name',
     title: 'Section name',
     type: 'string',
-    description: 'Name of this section in the Studio. Shown as this text followed by "section".',
+    description: section?.nameOnPage
+      ? 'Name of this section in the Studio and on the public page.'
+      : 'Name of this section in the Studio.',
     initialValue: section?.title,
   })
 }
