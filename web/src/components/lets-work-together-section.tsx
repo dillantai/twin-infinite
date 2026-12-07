@@ -8,8 +8,10 @@ type LetsWorkTogether = NonNullable<NonNullable<LANDING_PAGE_QUERY_RESULT>["lets
 
 export function LetsWorkTogetherSection({
   letsWorkTogether,
+  className,
 }: {
   letsWorkTogether: LetsWorkTogether | null;
+  className?: string;
 }) {
   const id = stegaClean(letsWorkTogether?.slug ?? "") || undefined;
   const name = letsWorkTogether?.name?.trim();
@@ -18,7 +20,7 @@ export function LetsWorkTogetherSection({
   if (!id && !name && !hasRichText(letsWorkTogether?.description) && !image) return null;
 
   return (
-    <section id={id}>
+    <section id={id} className={className}>
       {name ? <h2>{name}</h2> : null}
       {image ? <SanityImage className="h-auto w-full" image={image} /> : null}
       <RichText value={letsWorkTogether?.description} />

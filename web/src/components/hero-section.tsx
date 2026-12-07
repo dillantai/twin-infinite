@@ -6,14 +6,14 @@ import type { LANDING_PAGE_QUERY_RESULT } from "../../sanity.types";
 
 type Hero = NonNullable<NonNullable<LANDING_PAGE_QUERY_RESULT>["hero"]>;
 
-export function HeroSection({ hero }: { hero: Hero | null }) {
+export function HeroSection({ hero, className }: { hero: Hero | null; className?: string }) {
   const id = stegaClean(hero?.slug ?? "") || undefined;
   const image = hero?.image?.asset ? hero.image : null;
 
   if (!id && !hasRichText(hero?.text) && !image) return null;
 
   return (
-    <section id={id}>
+    <section id={id} className={className}>
       {image ? <SanityImage image={image} /> : null}
       <RichText value={hero?.text} />
     </section>

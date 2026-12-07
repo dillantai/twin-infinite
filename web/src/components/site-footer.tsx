@@ -17,9 +17,11 @@ function footerLine(template: string, siteTitle: string, year: string) {
 export async function SiteFooter({
   siteTitle,
   footerText,
+  className,
 }: {
   siteTitle: string | null;
   footerText: string | null;
+  className?: string;
 }) {
   const title = stegaClean(siteTitle ?? "").trim();
   const template = stegaClean(footerText ?? "");
@@ -29,7 +31,7 @@ export async function SiteFooter({
   if (!title && !text) return null;
 
   return (
-    <footer>
+    <footer className={className}>
       {title ? <p>{title}</p> : null}
       {text ? <p>{text}</p> : null}
     </footer>

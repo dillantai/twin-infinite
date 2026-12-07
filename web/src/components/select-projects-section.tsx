@@ -7,8 +7,10 @@ type SelectProjects = NonNullable<NonNullable<LANDING_PAGE_QUERY_RESULT>["select
 
 export function SelectProjectsSection({
   selectProjects,
+  className,
 }: {
   selectProjects: SelectProjects | null;
+  className?: string;
 }) {
   const id = stegaClean(selectProjects?.slug ?? "") || undefined;
   const name = selectProjects?.name?.trim();
@@ -20,7 +22,7 @@ export function SelectProjectsSection({
   if (!id && !name && projects.length === 0) return null;
 
   return (
-    <section id={id}>
+    <section id={id} className={className}>
       {name ? <h2>{name}</h2> : null}
       {projects.map((project) => (
         <div key={project._key}>

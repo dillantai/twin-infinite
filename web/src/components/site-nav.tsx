@@ -16,9 +16,11 @@ function linkLabel(item: { title: string | null; name: string | null }) {
 export function SiteNav({
   title,
   items,
+  className,
 }: {
   title: string | null;
   items: Navigation["items"];
+  className?: string;
 }) {
   const links = (items ?? []).flatMap((item) => {
     const label = linkLabel(item);
@@ -28,7 +30,7 @@ export function SiteNav({
   if (!title && links.length === 0) return null;
 
   return (
-    <header>
+    <header className={className}>
       <nav aria-label="Primary">
         {title ? <p>{title}</p> : null}
         {links.length > 0 ? (

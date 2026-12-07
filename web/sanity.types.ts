@@ -424,7 +424,31 @@ export type NavigationBar = {
     _type: "image";
   };
   noIndex?: boolean;
+  textOnDark?: string;
+  textOnLight?: string;
+  linkOnDark?: string;
+  linkOnLight?: string;
+  backgroundColors?: Array<
+    {
+      _key: string;
+    } & BackgroundColor
+  >;
+  sectionBackgrounds?: SectionBackgrounds;
   footerText?: string;
+};
+
+export type SectionBackgrounds = {
+  _type: "sectionBackgrounds";
+  navigation?: string;
+  hero?: string;
+  statement?: string;
+  whatWeDo?: string;
+  howWeWork?: string;
+  whoWeWorkWith?: string;
+  whoWeAre?: string;
+  selectProjects?: string;
+  letsWorkTogether?: string;
+  footer?: string;
 };
 
 export type SanityImageCrop = {
@@ -461,6 +485,12 @@ export type Slug = {
   _type: "slug";
   current?: string;
   source?: string;
+};
+
+export type BackgroundColor = {
+  _type: "backgroundColor";
+  name?: string;
+  value?: string;
 };
 
 export type SanityReleaseMetadata = {
@@ -611,10 +641,12 @@ export type AllSanitySchemaTypes =
   | StatementSection
   | HeroSection
   | NavigationBar
+  | SectionBackgrounds
   | SanityImageCrop
   | SanityImageHotspot
   | NavItem
   | Slug
+  | BackgroundColor
   | SanityReleaseMetadata
   | SystemRelease
   | SanityImagePaletteSwatch
@@ -628,7 +660,7 @@ export type AllSanitySchemaTypes =
 
 // Source: ../web/src/sanity/lib/queries.ts
 // Variable: LANDING_PAGE_QUERY
-// Query: *[_id == "landingPage"][0]{    "navigation": *[_id == "navigationBar"][0]{      title,      items[]{        _key,        title,        "name": select(          section == "hero" => *[_id == "landingPage"][0].hero.name,          section == "statement" => *[_id == "landingPage"][0].statement.name,          section == "whatWeDo" => *[_id == "landingPage"][0].whatWeDo.name,          section == "howWeWork" => *[_id == "landingPage"][0].howWeWork.name,          section == "whoWeWorkWith" => *[_id == "landingPage"][0].whoWeWorkWith.name,          section == "whoWeAre" => *[_id == "landingPage"][0].whoWeAre.name,          section == "selectProjects" => *[_id == "landingPage"][0].selectProjects.name,          section == "letsWorkTogether" => *[_id == "landingPage"][0].letsWorkTogether.name        ),        "slug": select(          section == "hero" => *[_id == "landingPage"][0].hero.slug.current,          section == "statement" => *[_id == "landingPage"][0].statement.slug.current,          section == "whatWeDo" => *[_id == "landingPage"][0].whatWeDo.slug.current,          section == "howWeWork" => *[_id == "landingPage"][0].howWeWork.slug.current,          section == "whoWeWorkWith" => *[_id == "landingPage"][0].whoWeWorkWith.slug.current,          section == "whoWeAre" => *[_id == "landingPage"][0].whoWeAre.slug.current,          section == "selectProjects" => *[_id == "landingPage"][0].selectProjects.slug.current,          section == "letsWorkTogether" => *[_id == "landingPage"][0].letsWorkTogether.slug.current        )      }    },    "footer": *[_id == "navigationBar"][0]{      footerText    },    hero{      "slug": slug.current,      text,      image{        alt,        hotspot,        crop,        asset->{          _id,          metadata{            lqip,            dimensions{width, height}          }        }      }    },    statement{      "slug": slug.current,      statement,      description    },    whatWeDo{      name,      "slug": slug.current,      topLeftText,      topRightImage{        alt,        hotspot,        crop,        asset->{          _id,          metadata{            lqip,            dimensions{width, height}          }        }      },      bottomLeftImage{        alt,        hotspot,        crop,        asset->{          _id,          metadata{            lqip,            dimensions{width, height}          }        }      },      bottomRightText    },    howWeWork{      name,      "slug": slug.current,      description,      items[]{        _key,        heading,        text      }    },    whoWeWorkWith{      name,      "slug": slug.current,      description,      image{        alt,        hotspot,        crop,        asset->{          _id,          metadata{            lqip,            dimensions{width, height}          }        }      }    },    whoWeAre{      name,      "slug": slug.current,      description,      profiles[]{        _key,        text,        portrait{          alt,          hotspot,          crop,          asset->{            _id,            metadata{              lqip,              dimensions{width, height}            }          }        }      }    },    selectProjects{      name,      "slug": slug.current,      projects[]{        _key,        year,        title,        description      }    },    letsWorkTogether{      name,      "slug": slug.current,      description,      image{        alt,        hotspot,        crop,        asset->{          _id,          metadata{            lqip,            dimensions{width, height}          }        }      }    }  }
+// Query: *[_id == "landingPage"][0]{    "navigation": *[_id == "navigationBar"][0]{      title,      items[]{        _key,        title,        "name": select(          section == "hero" => *[_id == "landingPage"][0].hero.name,          section == "statement" => *[_id == "landingPage"][0].statement.name,          section == "whatWeDo" => *[_id == "landingPage"][0].whatWeDo.name,          section == "howWeWork" => *[_id == "landingPage"][0].howWeWork.name,          section == "whoWeWorkWith" => *[_id == "landingPage"][0].whoWeWorkWith.name,          section == "whoWeAre" => *[_id == "landingPage"][0].whoWeAre.name,          section == "selectProjects" => *[_id == "landingPage"][0].selectProjects.name,          section == "letsWorkTogether" => *[_id == "landingPage"][0].letsWorkTogether.name        ),        "slug": select(          section == "hero" => *[_id == "landingPage"][0].hero.slug.current,          section == "statement" => *[_id == "landingPage"][0].statement.slug.current,          section == "whatWeDo" => *[_id == "landingPage"][0].whatWeDo.slug.current,          section == "howWeWork" => *[_id == "landingPage"][0].howWeWork.slug.current,          section == "whoWeWorkWith" => *[_id == "landingPage"][0].whoWeWorkWith.slug.current,          section == "whoWeAre" => *[_id == "landingPage"][0].whoWeAre.slug.current,          section == "selectProjects" => *[_id == "landingPage"][0].selectProjects.slug.current,          section == "letsWorkTogether" => *[_id == "landingPage"][0].letsWorkTogether.slug.current        )      }    },    "footer": *[_id == "navigationBar"][0]{      footerText    },    "theme": *[_id == "navigationBar"][0]{      textOnDark,      textOnLight,      linkOnDark,      linkOnLight,      backgroundColors[]{        _key,        name,        value      },      sectionBackgrounds{        navigation,        hero,        statement,        whatWeDo,        howWeWork,        whoWeWorkWith,        whoWeAre,        selectProjects,        letsWorkTogether,        footer      }    },    hero{      "slug": slug.current,      text,      image{        alt,        hotspot,        crop,        asset->{          _id,          metadata{            lqip,            dimensions{width, height}          }        }      }    },    statement{      "slug": slug.current,      statement,      description    },    whatWeDo{      name,      "slug": slug.current,      topLeftText,      topRightImage{        alt,        hotspot,        crop,        asset->{          _id,          metadata{            lqip,            dimensions{width, height}          }        }      },      bottomLeftImage{        alt,        hotspot,        crop,        asset->{          _id,          metadata{            lqip,            dimensions{width, height}          }        }      },      bottomRightText    },    howWeWork{      name,      "slug": slug.current,      description,      items[]{        _key,        heading,        text      }    },    whoWeWorkWith{      name,      "slug": slug.current,      description,      image{        alt,        hotspot,        crop,        asset->{          _id,          metadata{            lqip,            dimensions{width, height}          }        }      }    },    whoWeAre{      name,      "slug": slug.current,      description,      profiles[]{        _key,        text,        portrait{          alt,          hotspot,          crop,          asset->{            _id,            metadata{              lqip,              dimensions{width, height}            }          }        }      }    },    selectProjects{      name,      "slug": slug.current,      projects[]{        _key,        year,        title,        description      }    },    letsWorkTogether{      name,      "slug": slug.current,      description,      image{        alt,        hotspot,        crop,        asset->{          _id,          metadata{            lqip,            dimensions{width, height}          }        }      }    }  }
 export type LANDING_PAGE_QUERY_RESULT =
   | {
       navigation:
@@ -656,6 +688,39 @@ export type LANDING_PAGE_QUERY_RESULT =
           }
         | {
             footerText: string | null;
+          }
+        | null;
+      theme:
+        | {
+            textOnDark: null;
+            textOnLight: null;
+            linkOnDark: null;
+            linkOnLight: null;
+            backgroundColors: null;
+            sectionBackgrounds: null;
+          }
+        | {
+            textOnDark: string | null;
+            textOnLight: string | null;
+            linkOnDark: string | null;
+            linkOnLight: string | null;
+            backgroundColors: Array<{
+              _key: string;
+              name: string | null;
+              value: string | null;
+            }> | null;
+            sectionBackgrounds: {
+              navigation: string | null;
+              hero: string | null;
+              statement: string | null;
+              whatWeDo: string | null;
+              howWeWork: string | null;
+              whoWeWorkWith: string | null;
+              whoWeAre: string | null;
+              selectProjects: string | null;
+              letsWorkTogether: string | null;
+              footer: string | null;
+            } | null;
           }
         | null;
       hero: null;
@@ -693,6 +758,39 @@ export type LANDING_PAGE_QUERY_RESULT =
           }
         | {
             footerText: string | null;
+          }
+        | null;
+      theme:
+        | {
+            textOnDark: null;
+            textOnLight: null;
+            linkOnDark: null;
+            linkOnLight: null;
+            backgroundColors: null;
+            sectionBackgrounds: null;
+          }
+        | {
+            textOnDark: string | null;
+            textOnLight: string | null;
+            linkOnDark: string | null;
+            linkOnLight: string | null;
+            backgroundColors: Array<{
+              _key: string;
+              name: string | null;
+              value: string | null;
+            }> | null;
+            sectionBackgrounds: {
+              navigation: string | null;
+              hero: string | null;
+              statement: string | null;
+              whatWeDo: string | null;
+              howWeWork: string | null;
+              whoWeWorkWith: string | null;
+              whoWeAre: string | null;
+              selectProjects: string | null;
+              letsWorkTogether: string | null;
+              footer: string | null;
+            } | null;
           }
         | null;
       hero: {
@@ -1108,7 +1206,7 @@ export type SEO_QUERY_RESULT =
 // Query TypeMap
 declare global {
   interface SanityQueries {
-    '\n  *[_id == "landingPage"][0]{\n    "navigation": *[_id == "navigationBar"][0]{\n      title,\n      items[]{\n        _key,\n        title,\n        "name": select(\n          section == "hero" => *[_id == "landingPage"][0].hero.name,\n          section == "statement" => *[_id == "landingPage"][0].statement.name,\n          section == "whatWeDo" => *[_id == "landingPage"][0].whatWeDo.name,\n          section == "howWeWork" => *[_id == "landingPage"][0].howWeWork.name,\n          section == "whoWeWorkWith" => *[_id == "landingPage"][0].whoWeWorkWith.name,\n          section == "whoWeAre" => *[_id == "landingPage"][0].whoWeAre.name,\n          section == "selectProjects" => *[_id == "landingPage"][0].selectProjects.name,\n          section == "letsWorkTogether" => *[_id == "landingPage"][0].letsWorkTogether.name\n        ),\n        "slug": select(\n          section == "hero" => *[_id == "landingPage"][0].hero.slug.current,\n          section == "statement" => *[_id == "landingPage"][0].statement.slug.current,\n          section == "whatWeDo" => *[_id == "landingPage"][0].whatWeDo.slug.current,\n          section == "howWeWork" => *[_id == "landingPage"][0].howWeWork.slug.current,\n          section == "whoWeWorkWith" => *[_id == "landingPage"][0].whoWeWorkWith.slug.current,\n          section == "whoWeAre" => *[_id == "landingPage"][0].whoWeAre.slug.current,\n          section == "selectProjects" => *[_id == "landingPage"][0].selectProjects.slug.current,\n          section == "letsWorkTogether" => *[_id == "landingPage"][0].letsWorkTogether.slug.current\n        )\n      }\n    },\n    "footer": *[_id == "navigationBar"][0]{\n      footerText\n    },\n    hero{\n      "slug": slug.current,\n      text,\n      image{\n        alt,\n        hotspot,\n        crop,\n        asset->{\n          _id,\n          metadata{\n            lqip,\n            dimensions{width, height}\n          }\n        }\n      }\n    },\n    statement{\n      "slug": slug.current,\n      statement,\n      description\n    },\n    whatWeDo{\n      name,\n      "slug": slug.current,\n      topLeftText,\n      topRightImage{\n        alt,\n        hotspot,\n        crop,\n        asset->{\n          _id,\n          metadata{\n            lqip,\n            dimensions{width, height}\n          }\n        }\n      },\n      bottomLeftImage{\n        alt,\n        hotspot,\n        crop,\n        asset->{\n          _id,\n          metadata{\n            lqip,\n            dimensions{width, height}\n          }\n        }\n      },\n      bottomRightText\n    },\n    howWeWork{\n      name,\n      "slug": slug.current,\n      description,\n      items[]{\n        _key,\n        heading,\n        text\n      }\n    },\n    whoWeWorkWith{\n      name,\n      "slug": slug.current,\n      description,\n      image{\n        alt,\n        hotspot,\n        crop,\n        asset->{\n          _id,\n          metadata{\n            lqip,\n            dimensions{width, height}\n          }\n        }\n      }\n    },\n    whoWeAre{\n      name,\n      "slug": slug.current,\n      description,\n      profiles[]{\n        _key,\n        text,\n        portrait{\n          alt,\n          hotspot,\n          crop,\n          asset->{\n            _id,\n            metadata{\n              lqip,\n              dimensions{width, height}\n            }\n          }\n        }\n      }\n    },\n    selectProjects{\n      name,\n      "slug": slug.current,\n      projects[]{\n        _key,\n        year,\n        title,\n        description\n      }\n    },\n    letsWorkTogether{\n      name,\n      "slug": slug.current,\n      description,\n      image{\n        alt,\n        hotspot,\n        crop,\n        asset->{\n          _id,\n          metadata{\n            lqip,\n            dimensions{width, height}\n          }\n        }\n      }\n    }\n  }\n': LANDING_PAGE_QUERY_RESULT;
+    '\n  *[_id == "landingPage"][0]{\n    "navigation": *[_id == "navigationBar"][0]{\n      title,\n      items[]{\n        _key,\n        title,\n        "name": select(\n          section == "hero" => *[_id == "landingPage"][0].hero.name,\n          section == "statement" => *[_id == "landingPage"][0].statement.name,\n          section == "whatWeDo" => *[_id == "landingPage"][0].whatWeDo.name,\n          section == "howWeWork" => *[_id == "landingPage"][0].howWeWork.name,\n          section == "whoWeWorkWith" => *[_id == "landingPage"][0].whoWeWorkWith.name,\n          section == "whoWeAre" => *[_id == "landingPage"][0].whoWeAre.name,\n          section == "selectProjects" => *[_id == "landingPage"][0].selectProjects.name,\n          section == "letsWorkTogether" => *[_id == "landingPage"][0].letsWorkTogether.name\n        ),\n        "slug": select(\n          section == "hero" => *[_id == "landingPage"][0].hero.slug.current,\n          section == "statement" => *[_id == "landingPage"][0].statement.slug.current,\n          section == "whatWeDo" => *[_id == "landingPage"][0].whatWeDo.slug.current,\n          section == "howWeWork" => *[_id == "landingPage"][0].howWeWork.slug.current,\n          section == "whoWeWorkWith" => *[_id == "landingPage"][0].whoWeWorkWith.slug.current,\n          section == "whoWeAre" => *[_id == "landingPage"][0].whoWeAre.slug.current,\n          section == "selectProjects" => *[_id == "landingPage"][0].selectProjects.slug.current,\n          section == "letsWorkTogether" => *[_id == "landingPage"][0].letsWorkTogether.slug.current\n        )\n      }\n    },\n    "footer": *[_id == "navigationBar"][0]{\n      footerText\n    },\n    "theme": *[_id == "navigationBar"][0]{\n      textOnDark,\n      textOnLight,\n      linkOnDark,\n      linkOnLight,\n      backgroundColors[]{\n        _key,\n        name,\n        value\n      },\n      sectionBackgrounds{\n        navigation,\n        hero,\n        statement,\n        whatWeDo,\n        howWeWork,\n        whoWeWorkWith,\n        whoWeAre,\n        selectProjects,\n        letsWorkTogether,\n        footer\n      }\n    },\n    hero{\n      "slug": slug.current,\n      text,\n      image{\n        alt,\n        hotspot,\n        crop,\n        asset->{\n          _id,\n          metadata{\n            lqip,\n            dimensions{width, height}\n          }\n        }\n      }\n    },\n    statement{\n      "slug": slug.current,\n      statement,\n      description\n    },\n    whatWeDo{\n      name,\n      "slug": slug.current,\n      topLeftText,\n      topRightImage{\n        alt,\n        hotspot,\n        crop,\n        asset->{\n          _id,\n          metadata{\n            lqip,\n            dimensions{width, height}\n          }\n        }\n      },\n      bottomLeftImage{\n        alt,\n        hotspot,\n        crop,\n        asset->{\n          _id,\n          metadata{\n            lqip,\n            dimensions{width, height}\n          }\n        }\n      },\n      bottomRightText\n    },\n    howWeWork{\n      name,\n      "slug": slug.current,\n      description,\n      items[]{\n        _key,\n        heading,\n        text\n      }\n    },\n    whoWeWorkWith{\n      name,\n      "slug": slug.current,\n      description,\n      image{\n        alt,\n        hotspot,\n        crop,\n        asset->{\n          _id,\n          metadata{\n            lqip,\n            dimensions{width, height}\n          }\n        }\n      }\n    },\n    whoWeAre{\n      name,\n      "slug": slug.current,\n      description,\n      profiles[]{\n        _key,\n        text,\n        portrait{\n          alt,\n          hotspot,\n          crop,\n          asset->{\n            _id,\n            metadata{\n              lqip,\n              dimensions{width, height}\n            }\n          }\n        }\n      }\n    },\n    selectProjects{\n      name,\n      "slug": slug.current,\n      projects[]{\n        _key,\n        year,\n        title,\n        description\n      }\n    },\n    letsWorkTogether{\n      name,\n      "slug": slug.current,\n      description,\n      image{\n        alt,\n        hotspot,\n        crop,\n        asset->{\n          _id,\n          metadata{\n            lqip,\n            dimensions{width, height}\n          }\n        }\n      }\n    }\n  }\n': LANDING_PAGE_QUERY_RESULT;
     '\n  *[_id == "navigationBar"][0]{\n    "title": seoTitle,\n    "description": seoDescription,\n    noIndex,\n    "image": seoImage{\n      alt,\n      hotspot,\n      crop,\n      asset->{\n        _id\n      }\n    }\n  }\n': SEO_QUERY_RESULT;
   }
 }

@@ -1,3 +1,4 @@
+import {backgroundColor, sectionBackgrounds} from './colorTheme'
 import {heroSection} from './heroSection'
 import {howWeWorkSection} from './howWeWorkSection'
 import {landingPage} from './landingPage'
@@ -10,6 +11,8 @@ import {whoWeAreSection} from './whoWeAreSection'
 import {whoWeWorkWithSection} from './whoWeWorkWithSection'
 
 export const schemaTypes = [
+  backgroundColor,
+  sectionBackgrounds,
   heroSection,
   statementSection,
   whatWeDoSection,

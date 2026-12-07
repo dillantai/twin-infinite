@@ -21,6 +21,7 @@ const components: PortableTextComponents = {
           href={href}
           rel={external ? "noreferrer noopener" : undefined}
           target={external ? "_blank" : undefined}
+          className="text-(--link-accent)"
         >
           {children}
         </a>

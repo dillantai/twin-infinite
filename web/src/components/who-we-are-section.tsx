@@ -6,7 +6,13 @@ import type { LANDING_PAGE_QUERY_RESULT } from "../../sanity.types";
 
 type WhoWeAre = NonNullable<NonNullable<LANDING_PAGE_QUERY_RESULT>["whoWeAre"]>;
 
-export function WhoWeAreSection({ whoWeAre }: { whoWeAre: WhoWeAre | null }) {
+export function WhoWeAreSection({
+  whoWeAre,
+  className,
+}: {
+  whoWeAre: WhoWeAre | null;
+  className?: string;
+}) {
   const id = stegaClean(whoWeAre?.slug ?? "") || undefined;
   const name = whoWeAre?.name?.trim();
   const profiles = (whoWeAre?.profiles ?? []).filter(
@@ -16,7 +22,7 @@ export function WhoWeAreSection({ whoWeAre }: { whoWeAre: WhoWeAre | null }) {
   if (!id && !name && !hasRichText(whoWeAre?.description) && profiles.length === 0) return null;
 
   return (
-    <section id={id}>
+    <section id={id} className={className}>
       {name ? <h2>{name}</h2> : null}
       <RichText value={whoWeAre?.description} />
       {profiles.length > 0 ? (

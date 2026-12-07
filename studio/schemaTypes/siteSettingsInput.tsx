@@ -1,3 +1,4 @@
+import {ColorWheelIcon} from '@sanity/icons/ColorWheel'
 import {InsertBelowIcon} from '@sanity/icons/InsertBelow'
 import {MenuIcon} from '@sanity/icons/Menu'
 import {SearchIcon} from '@sanity/icons/Search'
@@ -26,6 +27,20 @@ export const siteSettingsPanes = [
     pageTitle: 'Footer Settings',
     icon: InsertBelowIcon satisfies ComponentType,
     fields: ['footerText'],
+  },
+  {
+    name: 'colorTheme',
+    title: 'Color Theme',
+    pageTitle: 'Color Theme',
+    icon: ColorWheelIcon satisfies ComponentType,
+    fields: [
+      'textOnDark',
+      'textOnLight',
+      'linkOnDark',
+      'linkOnLight',
+      'backgroundColors',
+      'sectionBackgrounds',
+    ],
   },
 ] as const
 

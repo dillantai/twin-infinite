@@ -6,7 +6,13 @@ import type { LANDING_PAGE_QUERY_RESULT } from "../../sanity.types";
 
 type WhatWeDo = NonNullable<NonNullable<LANDING_PAGE_QUERY_RESULT>["whatWeDo"]>;
 
-export function WhatWeDoSection({ whatWeDo }: { whatWeDo: WhatWeDo | null }) {
+export function WhatWeDoSection({
+  whatWeDo,
+  className,
+}: {
+  whatWeDo: WhatWeDo | null;
+  className?: string;
+}) {
   const id = stegaClean(whatWeDo?.slug ?? "") || undefined;
   const name = whatWeDo?.name?.trim();
   const topRightImage = whatWeDo?.topRightImage?.asset ? whatWeDo.topRightImage : null;
@@ -24,7 +30,7 @@ export function WhatWeDoSection({ whatWeDo }: { whatWeDo: WhatWeDo | null }) {
   }
 
   return (
-    <section id={id}>
+    <section id={id} className={className}>
       {name ? <h2>{name}</h2> : null}
       <div className="grid grid-cols-2">
         <div className="min-w-0">

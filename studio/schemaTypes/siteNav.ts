@@ -2,6 +2,7 @@ import {CogIcon} from '@sanity/icons/Cog'
 import {LinkIcon} from '@sanity/icons/Link'
 import {defineArrayMember, defineField, defineType} from 'sanity'
 
+import {colorThemeFields} from './colorTheme'
 import {landingSections, type LandingSectionName} from './sections'
 import {SiteSettingsInput} from './siteSettingsInput'
 
@@ -112,6 +113,7 @@ export const navigationBar = defineType({
       description: 'Turn this on to keep the site out of search results.',
       initialValue: false,
     }),
+    ...colorThemeFields,
     defineField({
       name: 'footerText',
       title: 'Footer text',

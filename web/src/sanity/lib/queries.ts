@@ -32,6 +32,29 @@ export const LANDING_PAGE_QUERY = defineQuery(`
     "footer": *[_id == "navigationBar"][0]{
       footerText
     },
+    "theme": *[_id == "navigationBar"][0]{
+      textOnDark,
+      textOnLight,
+      linkOnDark,
+      linkOnLight,
+      backgroundColors[]{
+        _key,
+        name,
+        value
+      },
+      sectionBackgrounds{
+        navigation,
+        hero,
+        statement,
+        whatWeDo,
+        howWeWork,
+        whoWeWorkWith,
+        whoWeAre,
+        selectProjects,
+        letsWorkTogether,
+        footer
+      }
+    },
     hero{
       "slug": slug.current,
       text,
