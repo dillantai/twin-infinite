@@ -4,7 +4,8 @@ import {defineArrayMember, defineField, defineType} from 'sanity'
 import {backgroundContrastWarnings, isHexColor, normalizeHex} from './colorContrast'
 import {ColorSwatch, HexColorInput} from './hexColorInput'
 import {PaletteColorInput} from './paletteColorInput'
-import {landingSections} from './sections'
+import {SectionBackgroundField} from './sectionBackgroundField'
+import {landingSections, type LandingSectionName} from './sections'
 
 const deepWalnut = 'deep-walnut'
 const oliveWood = 'olive-wood'
@@ -12,7 +13,7 @@ const coffeeBean = 'coffee-bean'
 const paleSky = 'pale-sky'
 
 const pageSurfaces = [
-  {name: 'navigation', title: 'Navigation bar'},
+  {name: 'navigation', title: 'Header'},
   ...landingSections.map((section) => ({name: section.name, title: section.title})),
   {name: 'footer', title: 'Footer'},
 ] as const
@@ -78,16 +79,24 @@ export const backgroundColor = defineType({
       title: 'Color',
       type: 'string',
       description:
-        'The site treats this as light or dark and uses the matching text and link colors. A warning appears when that pair would be hard to read.',
+        'A dark or light section background. Dark backgrounds use the dark text and link colors. Light backgrounds use the light text and link colors.',
       components: {input: HexColorInput},
-      validation: (rule) =>
-        rule.required().custom((value, context) => {
+      validation: (rule) => [
+        rule.required().custom((value) => {
           if (!value) return true
           const color = normalizeHex(value)
-          if (!color || !isHexColor(color)) return 'Use a color like #4A341B.'
-          const warnings = backgroundContrastWarnings(color, context.document)
-          return warnings.length > 0 ? warnings : true
+          return (Boolean(color) && isHexColor(color)) || 'Use a color like #4A341B.'
         }),
+        rule
+          .custom((value, context) => {
+            if (typeof value !== 'string' || !value) return true
+            const color = normalizeHex(value)
+            if (!color || !isHexColor(color)) return true
+            const warnings = backgroundContrastWarnings(color, context.document)
+            return warnings.length > 0 ? warnings : true
+          })
+          .warning(),
+      ],
     }),
   ],
   preview: {
@@ -102,6 +111,10 @@ export const backgroundColor = defineType({
     },
   },
 })
+
+function isLandingSection(name: string): name is LandingSectionName {
+  return landingSections.some((section) => section.name === name)
+}
 
 function chosenColor(value: unknown, colors: unknown) {
   if (typeof value !== 'string' || !value) return true
@@ -122,7 +135,10 @@ export const sectionBackgrounds = defineType({
       name: surface.name,
       title: surface.title,
       type: 'string',
-      components: {input: PaletteColorInput},
+      components: {
+        input: PaletteColorInput,
+        ...(isLandingSection(surface.name) ? {field: SectionBackgroundField} : {}),
+      },
       validation: (rule) =>
         rule
           .required()

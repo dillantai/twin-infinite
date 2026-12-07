@@ -12,7 +12,7 @@ export const siteSettingsPanes = [
     title: 'Navigation Bar',
     pageTitle: 'Navigation Bar Settings',
     icon: MenuIcon satisfies ComponentType,
-    fields: ['title', 'items'],
+    fields: ['items'],
   },
   {
     name: 'seo',
@@ -22,11 +22,11 @@ export const siteSettingsPanes = [
     fields: ['seoTitle', 'seoDescription', 'seoImage', 'noIndex'],
   },
   {
-    name: 'footer',
-    title: 'Footer',
-    pageTitle: 'Footer Settings',
+    name: 'headerAndFooter',
+    title: 'Header and Footer',
+    pageTitle: 'Header and Footer Settings',
     icon: InsertBelowIcon satisfies ComponentType,
-    fields: ['footerText'],
+    fields: ['title', 'footerText'],
   },
   {
     name: 'colorTheme',

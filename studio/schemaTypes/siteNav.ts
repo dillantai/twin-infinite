@@ -3,23 +3,16 @@ import {LinkIcon} from '@sanity/icons/Link'
 import {defineArrayMember, defineField, defineType} from 'sanity'
 
 import {colorThemeFields} from './colorTheme'
+import {NavItemPreview, NavSectionInput} from './navSectionInput'
 import {landingSections, type LandingSectionName} from './sections'
 import {SiteSettingsInput} from './siteSettingsInput'
-
-const sectionOptions = landingSections.map((section) => ({
-  title: section.title,
-  value: section.name,
-}))
-
-function sectionTitle(value: string | undefined) {
-  return landingSections.find((section) => section.name === value)?.title
-}
 
 export const navItem = defineType({
   name: 'navItem',
   title: 'Navigation item',
   type: 'object',
   icon: LinkIcon,
+  components: {preview: NavItemPreview},
   fields: [
     defineField({
       name: 'title',
@@ -30,20 +23,19 @@ export const navItem = defineType({
       name: 'section',
       type: 'string',
       description: 'Which section this navigation bar link jumps to.',
-      options: {list: sectionOptions},
+      components: {input: NavSectionInput},
+      options: {
+        list: landingSections.map((section) => ({
+          title: section.title,
+          value: section.name,
+        })),
+      },
       initialValue: 'hero' satisfies LandingSectionName,
       validation: (rule) => rule.required(),
     }),
   ],
   preview: {
-    select: {title: 'title', section: 'section'},
-    prepare({title, section}) {
-      const sectionLabel = sectionTitle(section) ?? 'No section'
-      return {
-        title: title || sectionLabel,
-        subtitle: title ? sectionLabel : undefined,
-      }
-    },
+    select: {itemTitle: 'title', section: 'section'},
   },
 })
 
@@ -60,8 +52,9 @@ export const navigationBar = defineType({
   fields: [
     defineField({
       name: 'title',
+      title: 'Site title',
       type: 'string',
-      description: 'Name shown in the navigation bar.',
+      description: 'Name shown in the header and footer.',
       initialValue: 'Twin Infinite',
       validation: (rule) => rule.required(),
     }),
@@ -119,7 +112,7 @@ export const navigationBar = defineType({
       title: 'Footer text',
       type: 'string',
       description:
-        'Text shown in the footer. Options: {{year}} for the current year, {{site-title}} for the title shown in the navigation bar.',
+        'Text shown in the footer. Options: {{year}} for the current year, {{site-title}} for the site title.',
       initialValue: '{{year}} {{site-title}}',
     }),
   ],

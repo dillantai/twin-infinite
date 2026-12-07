@@ -43,7 +43,7 @@ export function contrastRatio(background: string, foreground: string) {
   return (lighter + 0.05) / (darker + 0.05)
 }
 
-type ContrastWarning = {message: string; level: 'warning'}
+type ContrastWarning = {message: string}
 
 function readHex(document: unknown, field: string) {
   if (!document || typeof document !== 'object' || !(field in document)) return null
@@ -66,7 +66,6 @@ export function backgroundContrastWarnings(
   const textRatio = text ? contrastRatio(background, text) : null
   if (textRatio !== null && textRatio < bodyTextContrast) {
     warnings.push({
-      level: 'warning',
       message: `Text on ${tone} backgrounds is ${textRatio.toFixed(1)}:1 on this color. Aim for ${bodyTextContrast}:1.`,
     })
   }
@@ -74,7 +73,6 @@ export function backgroundContrastWarnings(
   const linkRatio = link ? contrastRatio(background, link) : null
   if (linkRatio !== null && linkRatio < bodyTextContrast) {
     warnings.push({
-      level: 'warning',
       message: `Link accent on ${tone} backgrounds is ${linkRatio.toFixed(1)}:1 on this color. Aim for ${bodyTextContrast}:1.`,
     })
   }
