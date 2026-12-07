@@ -14,7 +14,8 @@ export const LANDING_PAGE_QUERY = defineQuery(`
           section == "howWeWork" => *[_id == "landingPage"][0].howWeWork.name,
           section == "whoWeWorkWith" => *[_id == "landingPage"][0].whoWeWorkWith.name,
           section == "whoWeAre" => *[_id == "landingPage"][0].whoWeAre.name,
-          section == "selectProjects" => *[_id == "landingPage"][0].selectProjects.name
+          section == "selectProjects" => *[_id == "landingPage"][0].selectProjects.name,
+          section == "letsWorkTogether" => *[_id == "landingPage"][0].letsWorkTogether.name
         ),
         "slug": select(
           section == "hero" => *[_id == "landingPage"][0].hero.slug.current,
@@ -23,7 +24,8 @@ export const LANDING_PAGE_QUERY = defineQuery(`
           section == "howWeWork" => *[_id == "landingPage"][0].howWeWork.slug.current,
           section == "whoWeWorkWith" => *[_id == "landingPage"][0].whoWeWorkWith.slug.current,
           section == "whoWeAre" => *[_id == "landingPage"][0].whoWeAre.slug.current,
-          section == "selectProjects" => *[_id == "landingPage"][0].selectProjects.slug.current
+          section == "selectProjects" => *[_id == "landingPage"][0].selectProjects.slug.current,
+          section == "letsWorkTogether" => *[_id == "landingPage"][0].letsWorkTogether.slug.current
         )
       }
     },
@@ -134,6 +136,23 @@ export const LANDING_PAGE_QUERY = defineQuery(`
         year,
         title,
         description
+      }
+    },
+    letsWorkTogether{
+      name,
+      "slug": slug.current,
+      description,
+      image{
+        alt,
+        hotspot,
+        crop,
+        asset->{
+          _id,
+          metadata{
+            lqip,
+            dimensions{width, height}
+          }
+        }
       }
     }
   }

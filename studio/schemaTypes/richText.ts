@@ -38,6 +38,7 @@ type RichTextPart = {
   text: string
   key: string
   listItem?: 'bullet' | 'number'
+  href?: string
 }
 
 export function richTextBlocks(text: string, key = 'text') {
@@ -45,21 +46,25 @@ export function richTextBlocks(text: string, key = 'text') {
 }
 
 export function richTextContent(parts: RichTextPart[]) {
-  return parts.map((part) => ({
-    _type: 'block' as const,
-    _key: part.key,
-    style: 'normal' as const,
-    ...(part.listItem ? {listItem: part.listItem, level: 1} : {}),
-    markDefs: [],
-    children: [
-      {
-        _type: 'span' as const,
-        _key: `${part.key}Span`,
-        text: part.text,
-        marks: [] as string[],
-      },
-    ],
-  }))
+  return parts.map((part) => {
+    const linkKey = `${part.key}Link`
+
+    return {
+      _type: 'block' as const,
+      _key: part.key,
+      style: 'normal' as const,
+      ...(part.listItem ? {listItem: part.listItem, level: 1} : {}),
+      markDefs: part.href ? [{_key: linkKey, _type: 'link' as const, href: part.href}] : [],
+      children: [
+        {
+          _type: 'span' as const,
+          _key: `${part.key}Span`,
+          text: part.text,
+          marks: part.href ? [linkKey] : ([] as string[]),
+        },
+      ],
+    }
+  })
 }
 
 export function richTextPlain(value: unknown): string {

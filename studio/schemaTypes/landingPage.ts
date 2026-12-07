@@ -2,6 +2,7 @@ import {DocumentIcon} from '@sanity/icons/Document'
 import {defineField, defineType} from 'sanity'
 
 import {howWeWorkInitialValue} from './howWeWorkSection'
+import {letsWorkTogetherInitialValue} from './letsWorkTogetherSection'
 import {LandingPageInput} from './landingPageInput'
 import {richTextBlocks} from './richText'
 import {selectProjectsInitialValue} from './selectProjectsSection'
@@ -80,6 +81,13 @@ export const landingPage = defineType({
       type: 'selectProjectsSection',
       validation: (rule) => rule.required(),
       initialValue: () => selectProjectsInitialValue(),
+    }),
+    defineField({
+      name: 'letsWorkTogether',
+      title: 'Let’s work together',
+      type: 'letsWorkTogetherSection',
+      validation: (rule) => rule.required(),
+      initialValue: () => letsWorkTogetherInitialValue(),
     }),
   ],
 })

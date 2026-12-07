@@ -1,4 +1,5 @@
 import { HeroSection } from "@/components/hero-section";
+import { LetsWorkTogetherSection } from "@/components/lets-work-together-section";
 import { HowWeWorkSection } from "@/components/how-we-work-section";
 import { SelectProjectsSection } from "@/components/select-projects-section";
 import { StatementSection } from "@/components/statement-section";
@@ -30,6 +31,7 @@ export default async function Home() {
         <WhoWeWorkWithSection whoWeWorkWith={landingPage?.whoWeWorkWith ?? null} />
         <WhoWeAreSection whoWeAre={landingPage?.whoWeAre ?? null} />
         <SelectProjectsSection selectProjects={landingPage?.selectProjects ?? null} />
+        <LetsWorkTogetherSection letsWorkTogether={landingPage?.letsWorkTogether ?? null} />
       </main>
     </>
   );
