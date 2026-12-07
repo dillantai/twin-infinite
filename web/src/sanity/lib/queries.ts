@@ -11,13 +11,15 @@ export const LANDING_PAGE_QUERY = defineQuery(`
           section == "hero" => *[_id == "landingPage"][0].hero.name,
           section == "statement" => *[_id == "landingPage"][0].statement.name,
           section == "whatWeDo" => *[_id == "landingPage"][0].whatWeDo.name,
-          section == "howWeWork" => *[_id == "landingPage"][0].howWeWork.name
+          section == "howWeWork" => *[_id == "landingPage"][0].howWeWork.name,
+          section == "whoWeWorkWith" => *[_id == "landingPage"][0].whoWeWorkWith.name
         ),
         "slug": select(
           section == "hero" => *[_id == "landingPage"][0].hero.slug.current,
           section == "statement" => *[_id == "landingPage"][0].statement.slug.current,
           section == "whatWeDo" => *[_id == "landingPage"][0].whatWeDo.slug.current,
-          section == "howWeWork" => *[_id == "landingPage"][0].howWeWork.slug.current
+          section == "howWeWork" => *[_id == "landingPage"][0].howWeWork.slug.current,
+          section == "whoWeWorkWith" => *[_id == "landingPage"][0].whoWeWorkWith.slug.current
         )
       }
     },
@@ -80,6 +82,23 @@ export const LANDING_PAGE_QUERY = defineQuery(`
         _key,
         heading,
         text
+      }
+    },
+    whoWeWorkWith{
+      name,
+      "slug": slug.current,
+      description,
+      image{
+        alt,
+        hotspot,
+        crop,
+        asset->{
+          _id,
+          metadata{
+            lqip,
+            dimensions{width, height}
+          }
+        }
       }
     }
   }

@@ -11,6 +11,12 @@ export const landingSections = [
   {name: 'statement', title: 'Statement', defaultSlug: 'statement', nameOnPage: false},
   {name: 'whatWeDo', title: 'What we do', defaultSlug: 'what-we-do', nameOnPage: true},
   {name: 'howWeWork', title: 'How we work', defaultSlug: 'how-we-work', nameOnPage: true},
+  {
+    name: 'whoWeWorkWith',
+    title: 'Who we work with',
+    defaultSlug: 'who-we-work-with',
+    nameOnPage: true,
+  },
 ] as const
 
 export type LandingSectionName = (typeof landingSections)[number]['name']

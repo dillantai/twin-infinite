@@ -2,6 +2,7 @@ import { HeroSection } from "@/components/hero-section";
 import { HowWeWorkSection } from "@/components/how-we-work-section";
 import { StatementSection } from "@/components/statement-section";
 import { WhatWeDoSection } from "@/components/what-we-do-section";
+import { WhoWeWorkWithSection } from "@/components/who-we-work-with-section";
 import { SiteNav } from "@/components/site-nav";
 import { cachedSanity } from "@/sanity/lib/live";
 import { LANDING_PAGE_QUERY } from "@/sanity/lib/queries";
@@ -24,6 +25,7 @@ export default async function Home() {
         <StatementSection statement={landingPage?.statement ?? null} />
         <WhatWeDoSection whatWeDo={landingPage?.whatWeDo ?? null} />
         <HowWeWorkSection howWeWork={landingPage?.howWeWork ?? null} />
+        <WhoWeWorkWithSection whoWeWorkWith={landingPage?.whoWeWorkWith ?? null} />
       </main>
     </>
   );
