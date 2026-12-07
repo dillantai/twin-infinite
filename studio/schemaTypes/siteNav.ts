@@ -23,8 +23,7 @@ export const navItem = defineType({
     defineField({
       name: 'title',
       type: 'string',
-      description: 'Words people see in the navigation bar.',
-      validation: (rule) => rule.required(),
+      description: 'Label in the navigation bar. Leave empty to use the section name.',
     }),
     defineField({
       name: 'section',
@@ -38,9 +37,10 @@ export const navItem = defineType({
   preview: {
     select: {title: 'title', section: 'section'},
     prepare({title, section}) {
+      const sectionLabel = sectionTitle(section) ?? 'No section'
       return {
-        title: title || 'Untitled',
-        subtitle: sectionTitle(section) ?? 'No section',
+        title: title || sectionLabel,
+        subtitle: title ? sectionLabel : undefined,
       }
     },
   },
@@ -69,7 +69,7 @@ export const navigationBar = defineType({
       title: 'Navigation Bar Items',
       type: 'array',
       of: [defineArrayMember({type: 'navItem'})],
-      initialValue: [{_key: 'hero', _type: 'navItem', title: 'Hero', section: 'hero'}],
+      initialValue: [{_key: 'hero', _type: 'navItem', section: 'hero'}],
     }),
     defineField({
       name: 'seoTitle',

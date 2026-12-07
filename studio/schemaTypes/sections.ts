@@ -46,8 +46,8 @@ export function sectionNameField(sectionName: LandingSectionName) {
     title: 'Section name',
     type: 'string',
     description: section?.nameOnPage
-      ? 'Name of this section in the Studio and on the public page.'
-      : 'Name of this section in the Studio.',
+      ? 'Name in the Studio and the heading on the page. The navigation bar uses it when a link has no title.'
+      : 'Name in the Studio. The navigation bar uses it when a link has no title.',
     initialValue: section?.title,
   })
 }

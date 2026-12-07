@@ -9,6 +9,10 @@ function anchorHref(slug: string | null) {
   return id ? `#${id}` : undefined;
 }
 
+function linkLabel(item: { title: string | null; name: string | null }) {
+  return item.title?.trim() || item.name?.trim() || "";
+}
+
 export function SiteNav({
   title,
   items,
@@ -16,7 +20,10 @@ export function SiteNav({
   title: string | null;
   items: Navigation["items"];
 }) {
-  const links = (items ?? []).filter((item) => item.title);
+  const links = (items ?? []).flatMap((item) => {
+    const label = linkLabel(item);
+    return label ? [{ ...item, label }] : [];
+  });
 
   if (!title && links.length === 0) return null;
 
@@ -30,7 +37,7 @@ export function SiteNav({
               const href = anchorHref(item.slug);
               return (
                 <li key={item._key}>
-                  {href ? <a href={href}>{item.title}</a> : <span>{item.title}</span>}
+                  {href ? <a href={href}>{item.label}</a> : <span>{item.label}</span>}
                 </li>
               );
             })}

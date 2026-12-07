@@ -7,7 +7,12 @@ export const LANDING_PAGE_QUERY = defineQuery(`
       items[]{
         _key,
         title,
-        section,
+        "name": select(
+          section == "hero" => *[_id == "landingPage"][0].hero.name,
+          section == "statement" => *[_id == "landingPage"][0].statement.name,
+          section == "whatWeDo" => *[_id == "landingPage"][0].whatWeDo.name,
+          section == "howWeWork" => *[_id == "landingPage"][0].howWeWork.name
+        ),
         "slug": select(
           section == "hero" => *[_id == "landingPage"][0].hero.slug.current,
           section == "statement" => *[_id == "landingPage"][0].statement.slug.current,
