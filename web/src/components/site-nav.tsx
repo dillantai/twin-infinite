@@ -222,15 +222,16 @@ function NavLink({
     .join(" ");
 
   if (!href) return <span className={linkClassName}>{item.label}</span>;
+  const hash = href;
 
   function onClick(event: MouseEvent<HTMLAnchorElement>) {
-    const id = href.slice(1);
+    const id = hash.slice(1);
     if (!document.getElementById(id)) return;
 
     event.preventDefault();
     if (onNavigate) flushSync(onNavigate);
     scrollToAnchor(id);
-    if (window.location.hash !== href) history.pushState(null, "", href);
+    if (window.location.hash !== hash) history.pushState(null, "", hash);
   }
 
   return (
