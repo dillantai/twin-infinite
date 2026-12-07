@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type MouseEvent } from "react";
+import { useEffect, useRef, useState, type MouseEvent } from "react";
 import { flushSync } from "react-dom";
 import { stegaClean } from "next-sanity";
 
@@ -89,16 +89,57 @@ export function SiteNav({
   className?: string;
 }) {
   const [open, setOpen] = useState(false);
+  const openButtonRef = useRef<HTMLButtonElement>(null);
+  const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const restoreFocusRef = useRef(true);
   const links = (items ?? []).flatMap((item) => {
     const label = linkLabel(item);
     return label ? [{ ...item, label }] : [];
   });
 
+  useEffect(() => {
+    if (!open) return;
+
+    const desktop = window.matchMedia("(width >= 90rem)");
+    const closeOnDesktop = () => {
+      if (desktop.matches) setOpen(false);
+    };
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+
+    restoreFocusRef.current = true;
+    closeOnDesktop();
+    desktop.addEventListener("change", closeOnDesktop);
+    window.addEventListener("keydown", onKey);
+    closeButtonRef.current?.focus({ preventScroll: true });
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+
+    const header = openButtonRef.current?.closest("header");
+    const covered = [...document.body.children].filter(
+      (node): node is HTMLElement => node instanceof HTMLElement && node !== header,
+    );
+    const previousInert = covered.map((node) => node.inert);
+    for (const node of covered) node.inert = true;
+
+    return () => {
+      desktop.removeEventListener("change", closeOnDesktop);
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = previousOverflow;
+      covered.forEach((node, index) => {
+        node.inert = previousInert[index] ?? false;
+      });
+      if (restoreFocusRef.current) openButtonRef.current?.focus({ preventScroll: true });
+    };
+  }, [open]);
+
   if (!title && links.length === 0) return null;
 
   return (
     <header className={className}>
-      <div className="px-x py-section">
+      <div className="px-x py-section" inert={open}>
         <div className="mx-auto flex w-full max-w-content items-center justify-between desktop:items-end">
           {title ? <p className="font-sans text-heading font-normal">{title}</p> : <span />}
           {links.length > 0 ? (
@@ -106,7 +147,7 @@ export function SiteNav({
               <ul className="flex items-center gap-[30px]">
                 {links.map((item) => (
                   <li key={item._key}>
-                    <NavLink item={item} />
+                    <NavLink item={item} className="text-2xl leading-[1.05]" />
                   </li>
                 ))}
               </ul>
@@ -114,28 +155,53 @@ export function SiteNav({
           ) : null}
           {links.length > 0 ? (
             <button
+              ref={openButtonRef}
               type="button"
               className="desktop:hidden"
               aria-expanded={open}
               aria-controls="site-menu"
-              onClick={() => setOpen((value) => !value)}
+              onClick={() => setOpen(true)}
             >
-              <span className="sr-only">{open ? "Close menu" : "Open menu"}</span>
+              <span className="sr-only">Open menu</span>
               <MenuIcon />
             </button>
           ) : null}
         </div>
       </div>
       {open && links.length > 0 ? (
-        <nav id="site-menu" aria-label="Primary" className="px-x pb-section desktop:hidden">
-          <ul className="mx-auto flex w-full max-w-content flex-col gap-stack">
-            {links.map((item) => (
-              <li key={item._key}>
-                <NavLink item={item} onNavigate={() => setOpen(false)} />
-              </li>
-            ))}
-          </ul>
-        </nav>
+        <div className="fixed inset-x-0 top-0 z-50 flex h-dvh flex-col overflow-y-auto bg-inherit desktop:hidden">
+          <div className="px-x py-section">
+            <div className="mx-auto flex w-full max-w-content items-center justify-between">
+              {title ? <p className="font-sans text-heading font-normal">{title}</p> : <span />}
+              <button
+                ref={closeButtonRef}
+                type="button"
+                aria-expanded="true"
+                aria-controls="site-menu"
+                onClick={() => setOpen(false)}
+              >
+                <span className="sr-only">Close menu</span>
+                <MenuIcon />
+              </button>
+            </div>
+          </div>
+          <nav id="site-menu" aria-label="Primary" className="mt-8 px-x pb-section">
+            <ul className="mx-auto flex w-full max-w-content flex-col gap-4">
+              {links.map((item) => (
+                <li key={item._key}>
+                  <NavLink
+                    item={item}
+                    className="font-sans text-heading font-normal"
+                    onNavigate={() => {
+                      restoreFocusRef.current = false;
+                      setOpen(false);
+                    }}
+                  />
+                </li>
+              ))}
+            </ul>
+          </nav>
+        </div>
       ) : null}
     </header>
   );
@@ -143,16 +209,19 @@ export function SiteNav({
 
 function NavLink({
   item,
+  className,
   onNavigate,
 }: {
   item: { _key: string; label: string; slug: string | null };
+  className?: string;
   onNavigate?: () => void;
 }) {
   const href = anchorHref(item.slug);
-  const className =
-    "hover:text-(--link-accent) hover:no-underline desktop:text-2xl desktop:leading-[1.05]";
+  const linkClassName = ["hover:text-(--link-accent) hover:no-underline", className]
+    .filter(Boolean)
+    .join(" ");
 
-  if (!href) return <span className={className}>{item.label}</span>;
+  if (!href) return <span className={linkClassName}>{item.label}</span>;
 
   function onClick(event: MouseEvent<HTMLAnchorElement>) {
     const id = href.slice(1);
@@ -165,7 +234,7 @@ function NavLink({
   }
 
   return (
-    <a className={className} href={href} onClick={onClick}>
+    <a className={linkClassName} href={href} onClick={onClick}>
       {item.label}
     </a>
   );

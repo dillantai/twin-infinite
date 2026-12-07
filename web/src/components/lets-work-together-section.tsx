@@ -23,7 +23,7 @@ export function LetsWorkTogetherSection({
 
   return (
     <section id={hasText ? undefined : id} className={className}>
-      {image ? <SanityImage className="block h-auto w-full" image={image} sizes="100vw" /> : null}
+      {image ? <SanityImage className="full-bleed-image" image={image} sizes="100vw" /> : null}
       {hasText ? (
         <div id={id} className="px-x pt-section-lg pb-section">
           <div className="mx-auto w-full max-w-content">

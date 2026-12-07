@@ -22,7 +22,7 @@ export function WhoWeWorkWithSection({
 
   return (
     <section id={id} className={className}>
-      {image ? <SanityImage className="block h-auto w-full" image={image} sizes="100vw" /> : null}
+      {image ? <SanityImage className="full-bleed-image" image={image} sizes="100vw" /> : null}
       {name || hasRichText(whoWeWorkWith?.description) ? (
         <div className="px-x py-section">
           <div className="mx-auto w-full max-w-content">

@@ -83,6 +83,25 @@ body {
   a:hover {
     text-decoration-line: underline;
   }
+
+  /* Clicks focus the link. The ring is only for keyboard tabbing. */
+  a:focus:not(:focus-visible) {
+    outline: none;
+  }
+}
+
+/*
+  Photos that run the full window width. Height follows the image until it
+  would pass the full-bleed frame (1440×702, and that same ratio on narrower
+  windows). Past that, the photo crops and the width stays 100%.
+*/
+.full-bleed-image {
+  display: block;
+  width: 100%;
+  min-width: 100%;
+  height: auto;
+  max-height: min(702px, calc(100vw * 702 / 1440));
+  object-fit: cover;
 }
 
 /*
