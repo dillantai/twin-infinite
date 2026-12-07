@@ -77,6 +77,15 @@ export function regionClassName(region: PageRegion) {
 
 export function themeVariables(theme: ColorTheme | null | undefined) {
   const declarations: string[] = [];
+  const textOnDark = cleanHex(theme?.textOnDark);
+  const textOnLight = cleanHex(theme?.textOnLight);
+  const linkOnDark = cleanHex(theme?.linkOnDark);
+  const linkOnLight = cleanHex(theme?.linkOnLight);
+
+  if (textOnDark) declarations.push(`--text-on-dark: ${textOnDark};`);
+  if (textOnLight) declarations.push(`--text-on-light: ${textOnLight};`);
+  if (linkOnDark) declarations.push(`--link-on-dark: ${linkOnDark};`);
+  if (linkOnLight) declarations.push(`--link-on-light: ${linkOnLight};`);
 
   for (const region of pageRegions) {
     const colors = regionColors(theme, region);

@@ -25,15 +25,32 @@ export function SelectProjectsSection({
     <section id={id} className={[className, "px-x py-section"].filter(Boolean).join(" ")}>
       <div className="mx-auto flex w-full max-w-content flex-col gap-section">
         {name ? <h2 className="font-sans text-heading font-normal">{name}</h2> : null}
-        {projects.map((project) => (
-          <div key={project._key} className="flex flex-col gap-stack">
-            {project.year?.trim() ? <p>{project.year}</p> : null}
-            <div className="font-sans text-body font-normal">
-              <RichText value={project.title} />
-            </div>
-            <RichText value={project.description} />
+        {projects.length > 0 ? (
+          <div>
+            {projects.map((project) => {
+              const year = project.year?.trim();
+              return (
+                <article key={project._key} className="border-t border-current">
+                  <div className="flex flex-col gap-6 py-6 tablet:gap-8 tablet:py-8 desktop:flex-row desktop:items-start desktop:gap-0 desktop:py-12">
+                    {year || hasRichText(project.title) ? (
+                      <div className="flex min-w-0 flex-col gap-2 desktop:w-1/2 desktop:flex-row desktop:gap-x">
+                        {year ? (
+                          <p className="opacity-60 desktop:w-[181px] desktop:shrink-0">{year}</p>
+                        ) : null}
+                        <div className="min-w-0 font-sans text-body font-normal desktop:flex-1">
+                          <RichText value={project.title} />
+                        </div>
+                      </div>
+                    ) : null}
+                    <div className="min-w-0 desktop:w-1/2">
+                      <RichText value={project.description} />
+                    </div>
+                  </div>
+                </article>
+              );
+            })}
           </div>
-        ))}
+        ) : null}
       </div>
     </section>
   );

@@ -373,6 +373,7 @@ export type HeroSection = {
   _type: "heroSection";
   name?: string;
   slug?: Slug;
+  textOn?: "dark" | "light";
   image?: {
     asset?: SanityImageAssetReference;
     media?: unknown;
@@ -795,6 +796,7 @@ export type LANDING_PAGE_QUERY_RESULT =
         | null;
       hero: {
         slug: string | null;
+        textOn: "dark" | "light" | null;
         text: Array<{
           children?: Array<{
             marks?: Array<string>;

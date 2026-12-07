@@ -1,5 +1,6 @@
 import { stegaClean } from "next-sanity";
 
+import { IndentedColumns } from "@/components/indented-columns";
 import { hasRichText, RichText } from "@/components/rich-text";
 import { SanityImage } from "@/components/sanity-image";
 import type { LANDING_PAGE_QUERY_RESULT } from "../../sanity.types";
@@ -21,14 +22,17 @@ export function WhoWeWorkWithSection({
 
   return (
     <section id={id} className={className}>
-      {image ? (
-        <SanityImage className="block h-auto w-full" image={image} sizes="100vw" />
-      ) : null}
+      {image ? <SanityImage className="block h-auto w-full" image={image} sizes="100vw" /> : null}
       {name || hasRichText(whoWeWorkWith?.description) ? (
         <div className="px-x py-section">
-          <div className="mx-auto flex w-full max-w-content flex-col gap-section">
-            {name ? <h2 className="font-sans text-heading font-normal">{name}</h2> : null}
-            <RichText value={whoWeWorkWith?.description} />
+          <div className="mx-auto w-full max-w-content">
+            <IndentedColumns
+              heading={
+                name ? <h2 className="font-sans text-heading font-normal">{name}</h2> : undefined
+              }
+            >
+              <RichText value={whoWeWorkWith?.description} />
+            </IndentedColumns>
           </div>
         </div>
       ) : null}

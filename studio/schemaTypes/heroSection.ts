@@ -37,6 +37,22 @@ export const heroSection = defineType({
       ],
     }),
     defineField({
+      name: 'textOn',
+      title: 'Headline is on',
+      type: 'string',
+      description:
+        'The photo behind the headline. Dark uses the text and link colors for dark backgrounds. Light uses the colors for light backgrounds.',
+      options: {
+        list: [
+          {title: 'Dark', value: 'dark'},
+          {title: 'Light', value: 'light'},
+        ],
+        layout: 'radio',
+      },
+      initialValue: 'dark',
+      validation: (rule) => rule.required(),
+    }),
+    defineField({
       name: 'text',
       type: 'array',
       of: richTextMembers,

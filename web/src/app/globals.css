@@ -86,15 +86,23 @@ body {
 }
 
 /*
-  Full-bleed rows beside a text column. The two middle tracks are half of the
-  1280px content width. The outer tracks match the same side inset as other
-  sections, so text lines up while the image track continues to the window edge.
+  Full-bleed rows beside a text column. Below desktop the rows stack in source
+  order. From desktop up, the two middle tracks are half of the 1280px content
+  width and the outer tracks match the same side inset as other sections, so
+  text lines up while an image track can continue to the window edge.
 */
 .content-split {
-  display: grid;
-  grid-template-columns:
-    max(var(--x), calc((100% - var(--max-width-content)) / 2))
-    minmax(0, 1fr)
-    minmax(0, 1fr)
-    max(var(--x), calc((100% - var(--max-width-content)) / 2));
+  display: flex;
+  flex-direction: column;
+}
+
+@media (width >= 90rem) {
+  .content-split {
+    display: grid;
+    grid-template-columns:
+      max(var(--x), calc((100% - var(--max-width-content)) / 2))
+      minmax(0, 1fr)
+      minmax(0, 1fr)
+      max(var(--x), calc((100% - var(--max-width-content)) / 2));
+  }
 }

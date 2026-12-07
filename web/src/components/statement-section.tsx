@@ -19,10 +19,16 @@ export function StatementSection({
   return (
     <section id={id} className={[className, "px-x py-section"].filter(Boolean).join(" ")}>
       <div className="mx-auto flex w-full max-w-content flex-col gap-section">
-        <div className="font-sans text-heading font-normal">
+        <div className="max-w-[850px] font-sans text-heading font-normal">
           <RichText value={statement?.statement} />
         </div>
-        <RichText value={statement?.description} />
+        {hasRichText(statement?.description) ? (
+          <div className="desktop:pl-[704px]">
+            <div className="max-w-[512px]">
+              <RichText value={statement?.description} />
+            </div>
+          </div>
+        ) : null}
       </div>
     </section>
   );

@@ -32,10 +32,12 @@ export function SanityImage({
   image,
   className,
   sizes,
+  fill = false,
 }: {
   image: SanityImageValue;
   className?: string;
   sizes?: string;
+  fill?: boolean;
 }) {
   if (!image.asset?._id) return null;
 
@@ -44,14 +46,20 @@ export function SanityImage({
   const src = urlFor(image).width(width).height(height).url();
   if (!src) return null;
 
+  const hotspot = image.hotspot;
+  const objectPosition =
+    hotspot?.x != null && hotspot?.y != null
+      ? `${hotspot.x * 100}% ${hotspot.y * 100}%`
+      : undefined;
+
   return (
     <Image
       className={className}
       src={src}
       alt={image.alt ?? ""}
-      width={width}
-      height={height}
       sizes={sizes}
+      style={objectPosition ? { objectPosition } : undefined}
+      {...(fill ? { fill: true } : { width, height })}
     />
   );
 }

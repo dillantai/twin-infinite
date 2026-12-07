@@ -31,10 +31,12 @@ export async function SiteFooter({
   if (!title && !text) return null;
 
   return (
-    <footer className={[className, "px-x py-section"].filter(Boolean).join(" ")}>
-      <div className="mx-auto flex w-full max-w-content flex-col gap-stack">
-        {title ? <p className="font-sans text-heading font-normal">{title}</p> : null}
-        {text ? <p>{text}</p> : null}
+    <footer className={[className, "border-t border-current"].filter(Boolean).join(" ")}>
+      <div className="px-x py-section">
+        <div className="mx-auto flex w-full max-w-content flex-col items-start gap-stack tablet:flex-row tablet:items-baseline tablet:justify-between">
+          {title ? <p className="font-sans text-heading font-normal">{title}</p> : null}
+          {text ? <p>{text}</p> : null}
+        </div>
       </div>
     </footer>
   );

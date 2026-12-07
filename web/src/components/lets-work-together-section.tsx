@@ -1,5 +1,6 @@
 import { stegaClean } from "next-sanity";
 
+import { IndentedColumns } from "@/components/indented-columns";
 import { hasRichText, RichText } from "@/components/rich-text";
 import { SanityImage } from "@/components/sanity-image";
 import type { LANDING_PAGE_QUERY_RESULT } from "../../sanity.types";
@@ -16,19 +17,23 @@ export function LetsWorkTogetherSection({
   const id = stegaClean(letsWorkTogether?.slug ?? "") || undefined;
   const name = letsWorkTogether?.name?.trim();
   const image = letsWorkTogether?.image?.asset ? letsWorkTogether.image : null;
+  const hasText = Boolean(name || hasRichText(letsWorkTogether?.description));
 
-  if (!id && !name && !hasRichText(letsWorkTogether?.description) && !image) return null;
+  if (!id && !hasText && !image) return null;
 
   return (
-    <section id={id} className={className}>
-      {image ? (
-        <SanityImage className="block h-auto w-full" image={image} sizes="100vw" />
-      ) : null}
-      {name || hasRichText(letsWorkTogether?.description) ? (
-        <div className="px-x pt-section-lg pb-section">
-          <div className="mx-auto flex w-full max-w-content flex-col gap-section">
-            {name ? <h2 className="font-sans text-heading font-normal">{name}</h2> : null}
-            <RichText value={letsWorkTogether?.description} />
+    <section id={hasText ? undefined : id} className={className}>
+      {image ? <SanityImage className="block h-auto w-full" image={image} sizes="100vw" /> : null}
+      {hasText ? (
+        <div id={id} className="px-x pt-section-lg pb-section">
+          <div className="mx-auto w-full max-w-content">
+            <IndentedColumns
+              heading={
+                name ? <h2 className="font-sans text-heading font-normal">{name}</h2> : undefined
+              }
+            >
+              <RichText value={letsWorkTogether?.description} />
+            </IndentedColumns>
           </div>
         </div>
       ) : null}

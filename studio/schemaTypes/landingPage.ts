@@ -28,6 +28,7 @@ export const landingPage = defineType({
       initialValue: {
         name: 'Hero',
         slug: {_type: 'slug', current: 'hero'},
+        textOn: 'dark',
       },
     }),
     defineField({

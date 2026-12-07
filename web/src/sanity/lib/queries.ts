@@ -57,6 +57,7 @@ export const LANDING_PAGE_QUERY = defineQuery(`
     },
     hero{
       "slug": slug.current,
+      textOn,
       text,
       image{
         alt,
