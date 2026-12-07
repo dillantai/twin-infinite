@@ -29,6 +29,9 @@ export const LANDING_PAGE_QUERY = defineQuery(`
         )
       }
     },
+    "footer": *[_id == "navigationBar"][0]{
+      footerText
+    },
     hero{
       "slug": slug.current,
       text,

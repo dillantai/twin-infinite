@@ -6,6 +6,7 @@ import { StatementSection } from "@/components/statement-section";
 import { WhatWeDoSection } from "@/components/what-we-do-section";
 import { WhoWeAreSection } from "@/components/who-we-are-section";
 import { WhoWeWorkWithSection } from "@/components/who-we-work-with-section";
+import { SiteFooter } from "@/components/site-footer";
 import { SiteNav } from "@/components/site-nav";
 import { cachedSanity } from "@/sanity/lib/live";
 import { LANDING_PAGE_QUERY } from "@/sanity/lib/queries";
@@ -33,6 +34,10 @@ export default async function Home() {
         <SelectProjectsSection selectProjects={landingPage?.selectProjects ?? null} />
         <LetsWorkTogetherSection letsWorkTogether={landingPage?.letsWorkTogether ?? null} />
       </main>
+      <SiteFooter
+        siteTitle={landingPage?.navigation?.title ?? null}
+        footerText={landingPage?.footer?.footerText ?? null}
+      />
     </>
   );
 }

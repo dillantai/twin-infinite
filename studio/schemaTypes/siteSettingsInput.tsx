@@ -1,3 +1,4 @@
+import {InsertBelowIcon} from '@sanity/icons/InsertBelow'
 import {MenuIcon} from '@sanity/icons/Menu'
 import {SearchIcon} from '@sanity/icons/Search'
 import type {ComponentType} from 'react'
@@ -18,6 +19,13 @@ export const siteSettingsPanes = [
     pageTitle: 'SEO Settings',
     icon: SearchIcon satisfies ComponentType,
     fields: ['seoTitle', 'seoDescription', 'seoImage', 'noIndex'],
+  },
+  {
+    name: 'footer',
+    title: 'Footer',
+    pageTitle: 'Footer Settings',
+    icon: InsertBelowIcon satisfies ComponentType,
+    fields: ['footerText'],
   },
 ] as const
 

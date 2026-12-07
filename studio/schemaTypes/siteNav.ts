@@ -112,5 +112,13 @@ export const navigationBar = defineType({
       description: 'Turn this on to keep the site out of search results.',
       initialValue: false,
     }),
+    defineField({
+      name: 'footerText',
+      title: 'Footer text',
+      type: 'string',
+      description:
+        'Text shown in the footer. Options: {{year}} for the current year, {{site-title}} for the title shown in the navigation bar.',
+      initialValue: '{{year}} {{site-title}}',
+    }),
   ],
 })
