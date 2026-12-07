@@ -14,8 +14,14 @@ export function HeroSection({ hero, className }: { hero: Hero | null; className?
 
   return (
     <section id={id} className={className}>
-      {image ? <SanityImage image={image} /> : null}
-      <RichText value={hero?.text} />
+      {image ? (
+        <SanityImage className="block h-auto w-full" image={image} sizes="100vw" />
+      ) : null}
+      {hasRichText(hero?.text) ? (
+        <div className="mx-auto w-full max-w-content px-x">
+          <RichText value={hero?.text} />
+        </div>
+      ) : null}
     </section>
   );
 }

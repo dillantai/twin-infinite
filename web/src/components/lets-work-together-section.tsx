@@ -21,9 +21,17 @@ export function LetsWorkTogetherSection({
 
   return (
     <section id={id} className={className}>
-      {name ? <h2>{name}</h2> : null}
-      {image ? <SanityImage className="h-auto w-full" image={image} /> : null}
-      <RichText value={letsWorkTogether?.description} />
+      {image ? (
+        <SanityImage className="block h-auto w-full" image={image} sizes="100vw" />
+      ) : null}
+      {name || hasRichText(letsWorkTogether?.description) ? (
+        <div className="px-x pt-section-lg pb-section">
+          <div className="mx-auto flex w-full max-w-content flex-col gap-section">
+            {name ? <h2 className="font-sans text-heading font-normal">{name}</h2> : null}
+            <RichText value={letsWorkTogether?.description} />
+          </div>
+        </div>
+      ) : null}
     </section>
   );
 }

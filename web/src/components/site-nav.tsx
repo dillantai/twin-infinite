@@ -30,16 +30,25 @@ export function SiteNav({
   if (!title && links.length === 0) return null;
 
   return (
-    <header className={className}>
-      <nav aria-label="Primary">
-        {title ? <p>{title}</p> : null}
+    <header className={[className, "px-x py-section"].filter(Boolean).join(" ")}>
+      <nav aria-label="Primary" className="mx-auto w-full max-w-content">
+        {title ? <p className="font-sans text-heading font-normal">{title}</p> : null}
         {links.length > 0 ? (
           <ul>
             {links.map((item) => {
               const href = anchorHref(item.slug);
               return (
                 <li key={item._key}>
-                  {href ? <a href={href}>{item.label}</a> : <span>{item.label}</span>}
+                  {href ? (
+                    <a
+                      className="hover:text-(--link-accent) hover:no-underline desktop:text-2xl desktop:leading-[1.05]"
+                      href={href}
+                    >
+                      {item.label}
+                    </a>
+                  ) : (
+                    <span className="desktop:text-2xl desktop:leading-[1.05]">{item.label}</span>
+                  )}
                 </li>
               );
             })}

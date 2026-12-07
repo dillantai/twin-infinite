@@ -38,5 +38,9 @@ export function hasRichText(value: RichTextValue | null | undefined) {
 
 export function RichText({ value }: { value: RichTextValue | null | undefined }) {
   if (!hasRichText(value)) return null;
-  return <PortableText value={value} components={components} />;
+  return (
+    <div className="flex flex-col gap-stack">
+      <PortableText value={value} components={components} />
+    </div>
+  );
 }

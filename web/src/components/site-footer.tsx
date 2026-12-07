@@ -31,9 +31,11 @@ export async function SiteFooter({
   if (!title && !text) return null;
 
   return (
-    <footer className={className}>
-      {title ? <p>{title}</p> : null}
-      {text ? <p>{text}</p> : null}
+    <footer className={[className, "px-x py-section"].filter(Boolean).join(" ")}>
+      <div className="mx-auto flex w-full max-w-content flex-col gap-stack">
+        {title ? <p className="font-sans text-heading font-normal">{title}</p> : null}
+        {text ? <p>{text}</p> : null}
+      </div>
     </footer>
   );
 }

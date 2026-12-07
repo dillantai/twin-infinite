@@ -31,22 +31,26 @@ export function WhatWeDoSection({
 
   return (
     <section id={id} className={className}>
-      {name ? <h2>{name}</h2> : null}
-      <div className="grid grid-cols-2">
-        <div className="min-w-0">
+      <div className="content-split">
+        <div />
+        <div className="flex min-w-0 flex-col gap-section py-section pr-x">
+          {name ? <h2 className="font-sans text-heading font-normal">{name}</h2> : null}
           <RichText value={whatWeDo?.topLeftText} />
         </div>
-        <div className="min-w-0">
-          {topRightImage ? <SanityImage className="h-auto w-full" image={topRightImage} /> : null}
-        </div>
-        <div className="min-w-0">
-          {bottomLeftImage ? (
-            <SanityImage className="h-auto w-full" image={bottomLeftImage} />
+        <div className="col-span-2 min-w-0">
+          {topRightImage ? (
+            <SanityImage className="block h-auto w-full" image={topRightImage} sizes="50vw" />
           ) : null}
         </div>
-        <div className="min-w-0">
+        <div className="col-span-2 min-w-0">
+          {bottomLeftImage ? (
+            <SanityImage className="block h-auto w-full" image={bottomLeftImage} sizes="50vw" />
+          ) : null}
+        </div>
+        <div className="min-w-0 py-section pl-x">
           <RichText value={whatWeDo?.bottomRightText} />
         </div>
+        <div />
       </div>
     </section>
   );

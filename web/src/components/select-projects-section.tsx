@@ -22,15 +22,19 @@ export function SelectProjectsSection({
   if (!id && !name && projects.length === 0) return null;
 
   return (
-    <section id={id} className={className}>
-      {name ? <h2>{name}</h2> : null}
-      {projects.map((project) => (
-        <div key={project._key}>
-          {project.year?.trim() ? <p>{project.year}</p> : null}
-          <RichText value={project.title} />
-          <RichText value={project.description} />
-        </div>
-      ))}
+    <section id={id} className={[className, "px-x py-section"].filter(Boolean).join(" ")}>
+      <div className="mx-auto flex w-full max-w-content flex-col gap-section">
+        {name ? <h2 className="font-sans text-heading font-normal">{name}</h2> : null}
+        {projects.map((project) => (
+          <div key={project._key} className="flex flex-col gap-stack">
+            {project.year?.trim() ? <p>{project.year}</p> : null}
+            <div className="font-sans text-body font-normal">
+              <RichText value={project.title} />
+            </div>
+            <RichText value={project.description} />
+          </div>
+        ))}
+      </div>
     </section>
   );
 }

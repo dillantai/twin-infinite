@@ -1,15 +1,68 @@
 @import "tailwindcss";
 
+/*
+  Frame widths in the designs: mobile 390, tablet 768, desktop 1440.
+  Mobile is the base. Tablet starts at 768px, desktop at 1440px.
+  Spacing and type live on :root so they follow those same widths.
+*/
 :root {
   --background: #ffffff;
   --foreground: #171717;
+
+  --x: 1rem; /* 16 */
+  --section: 2rem; /* 32 */
+  --section-lg: 2.5rem; /* 40 */
+  --stack: 1.5rem; /* 24 */
+
+  --type-heading: 2.375rem; /* 38 */
+  --type-body: 1rem; /* 16 */
+  --leading-heading: 1.05;
+  --leading-body: 1.5;
+}
+
+@media (width >= 48rem) {
+  :root {
+    --x: 3rem; /* 48 */
+    --section: 3rem; /* 48 */
+    --section-lg: 4rem; /* 64 */
+
+    --type-heading: 2.6875rem; /* 43 */
+    --type-body: 1.125rem; /* 18 */
+  }
+}
+
+@media (width >= 90rem) {
+  :root {
+    --x: 5rem; /* 80 */
+    --section: 4rem; /* 64 */
+    --section-lg: 6rem; /* 96 */
+
+    --type-heading: 3rem; /* 48 */
+    --type-body: 1.25rem; /* 20 */
+  }
+}
+
+@theme {
+  --breakpoint-*: initial;
+  --breakpoint-tablet: 48rem;
+  --breakpoint-desktop: 90rem;
+  --max-width-content: 80rem;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-rethink-sans), sans-serif;
+
+  --spacing-x: var(--x);
+  --spacing-section: var(--section);
+  --spacing-section-lg: var(--section-lg);
+  --spacing-stack: var(--stack);
+
+  --text-heading: var(--type-heading);
+  --text-heading--line-height: var(--leading-heading);
+  --text-body: var(--type-body);
+  --text-body--line-height: var(--leading-body);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -22,5 +75,26 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-size: var(--type-body);
+  line-height: var(--leading-body);
+}
+
+@layer base {
+  a:hover {
+    text-decoration-line: underline;
+  }
+}
+
+/*
+  Full-bleed rows beside a text column. The two middle tracks are half of the
+  1280px content width. The outer tracks match the same side inset as other
+  sections, so text lines up while the image track continues to the window edge.
+*/
+.content-split {
+  display: grid;
+  grid-template-columns:
+    max(var(--x), calc((100% - var(--max-width-content)) / 2))
+    minmax(0, 1fr)
+    minmax(0, 1fr)
+    max(var(--x), calc((100% - var(--max-width-content)) / 2));
 }

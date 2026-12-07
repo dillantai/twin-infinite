@@ -21,19 +21,21 @@ export function HowWeWorkSection({
   if (!id && !name && !hasRichText(howWeWork?.description) && items.length === 0) return null;
 
   return (
-    <section id={id} className={className}>
-      {name ? <h2>{name}</h2> : null}
-      <RichText value={howWeWork?.description} />
-      {items.length > 0 ? (
-        <ol className="list-decimal pl-5">
-          {items.map((item) => (
-            <li key={item._key}>
-              <RichText value={item.heading} />
-              <RichText value={item.text} />
-            </li>
-          ))}
-        </ol>
-      ) : null}
+    <section id={id} className={[className, "px-x py-section"].filter(Boolean).join(" ")}>
+      <div className="mx-auto flex w-full max-w-content flex-col gap-section">
+        {name ? <h2 className="font-sans text-heading font-normal">{name}</h2> : null}
+        <RichText value={howWeWork?.description} />
+        {items.length > 0 ? (
+          <ol className="flex list-decimal flex-col gap-stack pl-5">
+            {items.map((item) => (
+              <li key={item._key} className="flex flex-col gap-stack">
+                <RichText value={item.heading} />
+                <RichText value={item.text} />
+              </li>
+            ))}
+          </ol>
+        ) : null}
+      </div>
     </section>
   );
 }

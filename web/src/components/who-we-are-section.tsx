@@ -22,21 +22,23 @@ export function WhoWeAreSection({
   if (!id && !name && !hasRichText(whoWeAre?.description) && profiles.length === 0) return null;
 
   return (
-    <section id={id} className={className}>
-      {name ? <h2>{name}</h2> : null}
-      <RichText value={whoWeAre?.description} />
-      {profiles.length > 0 ? (
-        <div className="grid grid-cols-2">
-          {profiles.map((profile) => (
-            <div key={profile._key} className="min-w-0">
-              {profile.portrait?.asset ? (
-                <SanityImage className="h-auto w-full" image={profile.portrait} />
-              ) : null}
-              <RichText value={profile.text} />
-            </div>
-          ))}
-        </div>
-      ) : null}
+    <section id={id} className={[className, "px-x py-section"].filter(Boolean).join(" ")}>
+      <div className="mx-auto flex w-full max-w-content flex-col gap-section">
+        {name ? <h2 className="font-sans text-heading font-normal">{name}</h2> : null}
+        <RichText value={whoWeAre?.description} />
+        {profiles.length > 0 ? (
+          <div className="grid grid-cols-2">
+            {profiles.map((profile) => (
+              <div key={profile._key} className="flex min-w-0 flex-col gap-stack">
+                {profile.portrait?.asset ? (
+                  <SanityImage className="h-auto w-full" image={profile.portrait} />
+                ) : null}
+                <RichText value={profile.text} />
+              </div>
+            ))}
+          </div>
+        ) : null}
+      </div>
     </section>
   );
 }

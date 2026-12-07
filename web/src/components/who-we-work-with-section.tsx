@@ -21,9 +21,17 @@ export function WhoWeWorkWithSection({
 
   return (
     <section id={id} className={className}>
-      {name ? <h2>{name}</h2> : null}
-      {image ? <SanityImage className="h-auto w-full" image={image} /> : null}
-      <RichText value={whoWeWorkWith?.description} />
+      {image ? (
+        <SanityImage className="block h-auto w-full" image={image} sizes="100vw" />
+      ) : null}
+      {name || hasRichText(whoWeWorkWith?.description) ? (
+        <div className="px-x py-section">
+          <div className="mx-auto flex w-full max-w-content flex-col gap-section">
+            {name ? <h2 className="font-sans text-heading font-normal">{name}</h2> : null}
+            <RichText value={whoWeWorkWith?.description} />
+          </div>
+        </div>
+      ) : null}
     </section>
   );
 }
