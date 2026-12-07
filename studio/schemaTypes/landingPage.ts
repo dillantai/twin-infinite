@@ -4,6 +4,7 @@ import {defineField, defineType} from 'sanity'
 import {howWeWorkInitialValue} from './howWeWorkSection'
 import {LandingPageInput} from './landingPageInput'
 import {richTextBlocks} from './richText'
+import {selectProjectsInitialValue} from './selectProjectsSection'
 import {whatWeDoInitialValue} from './whatWeDoSection'
 import {whoWeAreInitialValue} from './whoWeAreSection'
 import {whoWeWorkWithInitialValue} from './whoWeWorkWithSection'
@@ -72,6 +73,13 @@ export const landingPage = defineType({
       type: 'whoWeAreSection',
       validation: (rule) => rule.required(),
       initialValue: () => whoWeAreInitialValue(),
+    }),
+    defineField({
+      name: 'selectProjects',
+      title: 'Select projects',
+      type: 'selectProjectsSection',
+      validation: (rule) => rule.required(),
+      initialValue: () => selectProjectsInitialValue(),
     }),
   ],
 })
