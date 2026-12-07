@@ -4,6 +4,7 @@ import {landingPage} from './landingPage'
 import {navItem, navigationBar} from './siteNav'
 import {statementSection} from './statementSection'
 import {whatWeDoSection} from './whatWeDoSection'
+import {whoWeAreSection} from './whoWeAreSection'
 import {whoWeWorkWithSection} from './whoWeWorkWithSection'
 
 export const schemaTypes = [
@@ -12,6 +13,7 @@ export const schemaTypes = [
   whatWeDoSection,
   howWeWorkSection,
   whoWeWorkWithSection,
+  whoWeAreSection,
   navItem,
   navigationBar,
   landingPage,

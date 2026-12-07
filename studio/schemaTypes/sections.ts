@@ -17,6 +17,7 @@ export const landingSections = [
     defaultSlug: 'who-we-work-with',
     nameOnPage: true,
   },
+  {name: 'whoWeAre', title: 'Who we are', defaultSlug: 'who-we-are', nameOnPage: true},
 ] as const
 
 export type LandingSectionName = (typeof landingSections)[number]['name']

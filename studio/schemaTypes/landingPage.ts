@@ -5,6 +5,7 @@ import {howWeWorkInitialValue} from './howWeWorkSection'
 import {LandingPageInput} from './landingPageInput'
 import {richTextBlocks} from './richText'
 import {whatWeDoInitialValue} from './whatWeDoSection'
+import {whoWeAreInitialValue} from './whoWeAreSection'
 import {whoWeWorkWithInitialValue} from './whoWeWorkWithSection'
 
 export const landingPage = defineType({
@@ -64,6 +65,13 @@ export const landingPage = defineType({
       type: 'whoWeWorkWithSection',
       validation: (rule) => rule.required(),
       initialValue: () => whoWeWorkWithInitialValue(),
+    }),
+    defineField({
+      name: 'whoWeAre',
+      title: 'Who we are',
+      type: 'whoWeAreSection',
+      validation: (rule) => rule.required(),
+      initialValue: () => whoWeAreInitialValue(),
     }),
   ],
 })
